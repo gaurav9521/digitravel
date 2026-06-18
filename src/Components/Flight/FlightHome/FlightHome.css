@@ -1,0 +1,137 @@
+.main-flight-home-container{
+    width: 100%;
+}
+.flight-home-container {
+    position: relative;
+    margin: 30px auto;
+    padding: 20px;
+    max-width: 1400px;
+    width: 90%;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+      rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+    border-radius: 20px;
+    text-align: start;
+    z-index: 5;
+    background-color: white;
+}
+
+.flight-home-heading {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #ff5757;
+}
+
+.flight-home-subheading {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: -5px;
+    margin-bottom: 20px;
+}
+
+/* Wrapper to position carousel controls */
+.travel-carousel-wrapper {
+    position: relative;
+}
+
+/* Carousel controls container */
+.travel-carousel-controls {
+    position: absolute;
+    top: -45px;
+    right: 10px;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.travel-carousel-button {
+    background: #ff5757;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Horizontal list container (carousel) */
+.flight-home-list {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none; /* Firefox */
+}
+
+.flight-home-list::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* Each card */
+.flight-home-card {
+    flex-shrink: 0;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    width: 220px;
+    height: 220px;
+    position: relative;
+}
+
+/* Image */
+.flight-home-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Text overlay */
+.flight-home-details {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.003) 0%, rgba(0,0,0,1) 100%);
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Title */
+.flight-home-name {
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: capitalize;
+   
+}
+
+/* Price */
+.flight-home-price {
+    font-size: 0.85rem;
+    color: #ff5757;
+    font-weight: bolder;
+}
+
+/* Duration */
+.flight-home-duration {
+    font-size: 0.8rem;
+    color: #ddd;
+}
+
+/* Row container for price and duration */
+.flight-home-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+}

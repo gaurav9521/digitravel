@@ -1,0 +1,135 @@
+.flight-search-container {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    padding: 20px;
+  }
+  
+  .flight-header {
+    font-size: 14px;
+    color: #666;
+    text-align: right;
+    margin-bottom: 10px;
+  }
+  
+  .flight-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .trip-type {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+  }
+  
+  .trip-type label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  
+  .trip-type input[type="radio"] {
+    accent-color: #007bff;
+  }
+  
+  .flight-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  
+  .from-to, .date-travelers {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .location, .date, .travelers {
+    flex: 1;
+  }
+  
+  .location label, .date label, .travelers label {
+    font-size: 12px;
+    color: #666;
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .location input, .date input, .travelers input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    background: #f9f9f9;
+  }
+  
+  .arrow {
+    font-size: 20px;
+    color: #666;
+  }
+  
+  .special-fare {
+    margin-top: 10px;
+  }
+  
+  .special-fare label {
+    font-size: 12px;
+    color: #666;
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .fare-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  
+  .fare-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  
+  .fare-options input[type="radio"] {
+    accent-color: #007bff;
+  }
+  
+  .fare-info {
+    margin-left: 10px;
+    color: #666;
+    font-size: 12px;
+  }
+  
+  .search-button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+    transition: background 0.3s;
+  }
+  
+  .search-button:hover {
+    background: #0056b3;
+  }
+  
+  /* Highlight for "EXTRA SAVINGS" */
+  .fare-options label:first-child .fare-info {
+    color: #28a745;
+    font-weight: bold;
+  }

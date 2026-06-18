@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;700&display=swap'); /* Include needed weights */
+
+/* General Styles */
+body { /* Apply base font to body for inheritance */
+  font-family: 'League Spartan', sans-serif;
+  margin: 0; /* Remove default body margin */
+  background-color: #f8f9fa; /* Example background for page */
+}
+
+.all-cruise-packages {
+  width: 100%;
+}
+
+/* Loading and Error States */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh; /* Ensure it takes up significant space */
+}
+
+.error-message,
+.no-packages-message {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 1.1rem;
+  color: #6c757d; /* Softer color */
+}
+
+/* Hero Section (Keep existing styles, maybe slight cleanup) */
+.hero-section {
+  position: relative;
+  height: 400px; /* Consider using vh unit for responsiveness */
+  background: url('https://res.cloudinary.com/ddkyeuhk8/image/upload/v1742191284/tthtdzcxpdku1rovf88c.jpg') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.hero-section:hover {
+  transform: scale(1.02); /* Keep hover effect */
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0; /* Modern shorthand for top/left/right/bottom: 0 */
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  z-index: 2; /* Ensure content is above overlay */
+  animation: fadeIn 1s ease-out forwards; /* Add forwards to maintain end state */
+}
+
+.hero-title {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+
+.hero-title:hover {
+  transform: scale(1.05);
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  transition: opacity 0.3s ease;
+}
+
+.hero-subtitle:hover {
+  opacity: 0.8;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  /* Combine transforms for cleaner animation */
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+}
+
+.arrow {
+  font-size: 2rem;
+  color: #fff;
+}
+
+/* Keyframe Animations */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translate(-50%, 0);
+  }
+  40% {
+    transform: translate(-50%, -10px);
+  }
+  60% {
+    transform: translate(-50%, -5px);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cruise Grid */
+.cruise-grid {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Link Styling (Moved from inline) */
+.cruise-link {
+  text-decoration: none;
+  color: black; /* Default text color */
+  display: block; /* Ensure link takes up block space for card layout */
+}
+
+/* Card Styles */
+.cruise-card {
+  width: 320px;
+  display: flex;            /* Make the card a flex container */
+  flex-direction: column;   /* Stack image and data vertically */
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+  height: 100%;             /* Crucial: Make card fill the height of the stretched link */
+}
+
+.cruise-card:hover {
+  transform: translateY(-5px);
+  /* Slightly enhance shadow on hover */
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 4px 8px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+
+.cruise-card-image {
+  /* height: 60%; Might be better to let image aspect ratio control height */
+  width: 100%;
+  aspect-ratio: 16 / 10; /* Example aspect ratio, adjust as needed */
+  object-fit: cover;
+  display: block; /* Remove extra space below image */
+}
+
+.cruise-card-data {
+  width: 100%; /* Take full width of parent */
+  background-color: #ffffff;
+  position: relative; /* Keep relative positioning */
+  /* top: -20px; Removed this, adjust padding/margins instead */
+  /* border-radius: 7px 7px 10px 10px; Redundant if card has radius */
+  padding: 15px 15px 10px 15px; /* Consistent padding */
+  /* box-shadow moved to .cruise-card */
+  /* Add flex grow to ensure it fills space if needed */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.cruise-round-btn {
+  background: #ff5757;
+  /* border-radius: 0 9px 9px 0; /* Standard property */
+  position: absolute;
+  color: white;
+  left: -8px; /* Keep position as designed */
+  top: -180px; /* Adjust based on image height/layout */
+  /* opacity: 1; Not needed, always visible */
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  font-size: 13px; /* Slightly smaller */
+  padding: 6px 10px; /* Adjust padding */
+  font-weight: 500;
+  z-index: 3; /* Ensure it's above image */
+   border-radius: 0px 9px 9px 0px;
+}
+
+.cruise-timline-tour {
+  border: 1px solid #ff5757;
+  border-radius: 3px;
+  position: absolute;
+  color: #ff5757; /* Text color */
+  right: 15px; /* Position relative to right padding */
+  top: -15px;   /* Position relative to top padding */
+  /* left: 245px; Avoid fixed left positions */
+  /* top: 9px; Replaced with relative positioning */
+  display: inline-flex; /* Use inline-flex */
+  align-items: center;
+  font-size: 12px; /* Slightly smaller */
+  padding: 4px 8px; /* Adjust padding */
+  height: auto; /* Let content define height */
+  background-color: #fff; /* Ensure visibility over image potentially */
+   z-index: 3;
+}
+
+.cruise-card-title {
+  /* Removed inline style */
+  margin: 10px 0 5px 0; /* Adjusted margin */
+  font-family: 'League Spartan', sans-serif; /* Ensure font is applied */
+  font-weight: 700;
+  /* width: 80%; Let it take available width */
+  line-height: 1.2; /* Improved line height */
+  font-size: 1.3rem; /* Slightly larger title */
+  color: #333; /* Darker color for title */
+  text-align: start; /* Explicitly set */
+}
+
+.heading-cruise-hr {
+  width: 100%; /* Full width within padding */
+  margin: 10px 0; /* Consistent vertical margin */
+  /* margin-left: 3%; Removed */
+  height: 1px; /* Standard height */
+  background-color: #eee; /* Lighter color */
+  border: none;
+}
+
+/* Travel Highlight List */
+.travel-hilight-list {
+  list-style: none;
+  margin: 10px 0; /* Adjusted margin */
+  padding: 0;
+  /* Allow list to take natural space */
+  flex-grow: 1; /* Allow list to push footer down */
+}
+
+.travel-hilight-list li {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #555; /* Slightly softer text color */
+  margin-bottom: 6px; /* Space between items */
+  font-weight: 300; /* Lighter weight as per import */
+  text-align: start;
+}
+
+.green-tick-icon {
+  margin-right: 8px; /* More space */
+  color: #15da7d; /* Keep green tick color */
+  flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+/* Bottom Pricing Section */
+.cruise-bottom-pricing {
+  /* Removed height, width, margin-left */
+  border-radius: 5px;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 5px 0px, rgba(0, 0, 0, 0.05) 0px 0px 1px 0px; /* Softer shadow */
+  border: 1px solid #eee; /* Subtle border */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px; /* Adjusted padding */
+  margin-top: auto; /* Push to bottom if flex column */
+  background-color: #fM/8f9fa; 
+}
+
+.cruise-bottom-pricing p { /* Target p tags directly */
+  margin: 0; /* Remove default margin */
+  font-size: 14px; /* Consistent font size */
+  font-family: 'League Spartan', sans-serif;
+  line-height: 1.3;
+  text-align: start;
+  color: #777;
+  font-weight: 500;
+}
+
+.cruise-price-section {
+  text-align: right !important; /* Ensure price aligns right */
+}
+
+.cruise-price {
+  font-size: 20px;
+  font-weight: 700; /* Make price bolder */
+  color: #ff5757;
+  display: block; /* Ensure price is on its own line if needed */
+  margin-bottom: -4px; /* Adjust spacing */
+}
+
+/* Responsive Adjustments (Example) */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+  .cruise-grid {
+    padding: 30px 15px;
+    gap: 15px;
+  }
+  .cruise-card {
+    width: 100%; /* Full width on smaller screens */
+    max-width: 350px; /* Optional max-width */
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+   .cruise-round-btn {
+     top: -140px; /* Adjust for potentially smaller images */
+     font-size: 12px;
+     padding: 4px 8px;
+   }
+   .cruise-timline-tour{
+      font-size: 11px;
+      padding: 3px 6px;
+   }
+   .cruise-card-title {
+     font-size: 1.1rem;
+   }
+   .travel-hilight-list li {
+     font-size: 13px;
+   }
+   .cruise-bottom-pricing p {
+     font-size: 13px;
+   }
+   .cruise-price {
+     font-size: 18px;
+   }
+}

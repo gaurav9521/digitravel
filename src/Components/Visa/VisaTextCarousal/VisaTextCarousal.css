@@ -1,0 +1,60 @@
+/* Container wrapper */
+.whyChoseVisa-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 20px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #333;
+}
+
+/* Text Section */
+.whyChoseVisa-textSection {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.whyChoseVisa-textSection h2 {
+  font-size: 2.5rem;
+  color: #2c3e50; /* Heading color */
+  margin-bottom: 20px;
+}
+
+.whyChoseVisa-textSection p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Icons Grid */
+.whyChoseVisa-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.whyChoseVisa-item {
+  background: #fff;
+  border: 1px solid #f1f1f1;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whyChoseVisa-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Icon Styling */
+.whyChoseVisa-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+/* Icon text */
+.whyChoseVisa-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #555;
+}

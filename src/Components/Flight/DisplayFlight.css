@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+
+.flight-main-container {
+  height: 100%;
+  width: 100%;
+}
+
+.flight-heading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.flight-title {
+  font-size: 35px;
+  font-weight: bolder;
+  text-align: center;
+  color: rgb(10, 10, 65);
+  font-family: 'League Spartan', sans-serif;
+  margin-bottom: 20px;
+}
+
+.flight-subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: rgba(2, 215, 172, 0.459);
+  font-family: 'Open Sans', sans-serif;
+  margin-bottom: 80px;
+}
+
+.flight-highlight {
+  color: rgb(2, 215, 173);
+}
+
+.flight-list {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.flight-card {
+  height: 380px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  position: relative;
+}
+
+.flight-card-image {
+  height: 60%;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.flight-card-content {
+  height: 280px;
+  width: 95%;
+  background-color: #ffffff;
+  position: relative;
+  top: -90px;
+  border-radius: 20px;
+  line-height: 20px;
+  text-align: start;
+  padding-bottom: 30px;
+  box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px,
+              rgba(0, 0, 0, 0.07) 0px 2px 4px,
+              rgba(0, 0, 0, 0.07) 0px 4px 8px,
+              rgba(0, 0, 0, 0.07) 0px 8px 16px,
+              rgba(0, 0, 0, 0.07) 0px 16px 32px,
+              rgba(0, 0, 0, 0.07) 0px 32px 64px;
+}
+
+.flight-card-title {
+  margin: 40px 0 0 20px;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 400;
+}
+
+.flight-card-time {
+  margin: 0 20px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.flight-card-icon {
+  color: #15da7d;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  margin-right: 5px;
+}
+
+.flight-card-description {
+  margin: 0 20px;
+  padding-top: 10px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(104, 103, 103, 0.877);
+}
+
+.flight-card:hover .flight-card-image {
+  transform: scale(1.1);
+}
+
+@media screen and (max-width: 850px) {
+  .flight-heading h1 {
+    font-size: 22px !important;
+  }
+  .flight-list {
+    flex-direction: column;
+    align-items: center;
+  }
+}

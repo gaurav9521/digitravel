@@ -1,0 +1,82 @@
+/* Wrapper for the entire section (heading, paragraphs, and grid) */
+.whyChoseVisa-wrapper {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    box-sizing: border-box;
+  }
+  
+  /* Text section (heading + paragraphs) */
+  .whyChoseVisa-textSection {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .whyChoseVisa-textSection h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #ff5757;
+    text-transform: uppercase;
+  }
+  
+  .whyChoseVisa-textSection p {
+    margin: 0 auto 1rem auto;
+    color: #555;
+    line-height: 1.6;
+    max-width: 800px;
+    font-size: 1rem;
+  }
+  
+  /* Grid container for the icon-text items */
+  .whyChoseVisa-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 items per row on large screens */
+    gap: 2rem;
+  }
+  
+  /* Each icon-text item in the grid */
+  .whyChoseVisa-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Icon styling */
+  .whyChoseVisa-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    color: #007BFF; /* Customize icon color as needed */
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  
+  /* Text under each icon */
+  .whyChoseVisa-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+  
+  /* Responsive for medium screens */
+  @media (max-width: 768px) {
+    .whyChoseVisa-container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  /* Responsive for small screens */
+  @media (max-width: 480px) {
+    .whyChoseVisa-container {
+      grid-template-columns: 1fr;
+    }
+  }
+  

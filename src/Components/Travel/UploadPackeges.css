@@ -1,0 +1,322 @@
+/* Container & Layout */
+.mytrips-upload-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #444;
+  background-color: #f9f9f9;
+  text-align: start;
+}
+
+/* Form Card */
+.mytrips-form {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 40px;
+}
+
+/* Form Title */
+.mytrips-form__title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Flex Rows for Grouped Inputs */
+.mytrips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* Input Fields */
+.mytrips-field,
+.mytrips-field-half {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mytrips-label {
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #555;
+}
+
+.mytrips-input {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mytrips-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Quill Editor Styling */
+.mytrips-editor {
+  height: 200px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow-y: auto;
+}
+
+/* File Input */
+.mytrips-file-input-wrapper {
+  position: relative;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  background-color: #fafafa;
+}
+
+.mytrips-input-file {
+  display: none;
+}
+
+.mytrips-file-input-label {
+  display: block;
+  padding: 12px 15px;
+  text-align: center;
+  background-color: #f0f0f0;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.mytrips-file-input-label:hover {
+  background-color: #e0e0e0;
+}
+
+/* Image Previews */
+.mytrips-image-preview {
+  margin-top: 10px;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mytrips-image-preview:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Carousel Styles */
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+  width: 230px;
+  height: 150px;
+  margin: 0 auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: #fff;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.carousel-button:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.carousel-button.prev {
+  left: 5px;
+}
+
+.carousel-button.next {
+  right: 5px;
+}
+
+/* Main Button */
+.mytrips-button {
+  background-color: #e64b4b;
+  color: #fff;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  width: 300px;
+  max-width: 100%;
+  margin: 30px auto 0;
+  display: block;
+  transition: background-color 0.3s ease;
+}
+
+.mytrips-button:hover {
+  background-color: #c03a3a;
+}
+
+/* Small Button (for Edit, Delete, Itinerary actions) */
+.mytrips-button-small {
+  background-color: #28a745;
+  color: #fff;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.mytrips-button-small:hover {
+  background-color: #218838;
+}
+
+/* Divider */
+.mytrips-divider {
+  margin: 40px 0;
+  border: none;
+  border-top: 2px solid #ddd;
+}
+
+/* Service List Title */
+.mytrips-list-title {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #333;
+}
+
+/* Service Cards Grid */
+.mytrips-service-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Service Card */
+.mytrips-service-card {
+  background-color: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Service Card Details */
+.mytrips-service-time {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.mytrips-service-title {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.mytrips-service-price,
+.mytrips-service-desc,
+.mytrips-service-offer {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+/* Checkbox Group for Additional Services */
+.mytrips-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.mytrips-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #f7f7f7;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.3s ease;
+}
+
+.mytrips-checkbox-label:hover {
+  background: #ececec;
+}
+
+.mytrips-checkbox-icon {
+  font-size: 1.2rem;
+  color: #007bff;
+}
+
+/* Itinerary Items Styling */
+.upload-package-prevew-data {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.itinerary-item {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 6px;
+  position: relative;
+}
+
+.itinerary-item button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #dc3545;
+  border: none;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.itinerary-item button:hover {
+  background-color: #c82333;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .mytrips-row {
+    flex-direction: column;
+  }
+}

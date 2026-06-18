@@ -1,0 +1,1208 @@
+/********************************************
+ * 1. BASE CONTAINER & TYPOGRAPHY
+ ********************************************/
+ .pkgDetail-container {
+  margin-bottom: 100px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; /* Modern font stack */
+  text-align: left;
+  color: #333;
+  line-height: 1.6; /* Improve readability */
+}
+
+.pkgDetail-notfound,
+.pkgDetail-error {
+  text-align: center;
+  margin: 60px 20px;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.pkgDetail-error {
+    color: #dc3545; /* Red for errors */
+}
+
+/* Basic reset and box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/********************************************
+ * 2. HERO & BREADCRUMB
+ ********************************************/
+.pkgDetail-hero {
+  background-color: #f8f9fa; /* Lighter background */
+  padding: 20px 30px; /* More padding */
+  border-bottom: 1px solid #dee2e6; /* Subtle border */
+}
+
+.pkgDetail-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  font-size: 0.9rem;
+  color: #6c757d; /* Bootstrap secondary color */
+  margin-bottom: 15px;
+}
+
+.pkgDetail-breadcrumb-link {
+  text-decoration: none;
+  color: #007bff; /* Link color */
+  transition: color 0.2s ease;
+}
+.pkgDetail-breadcrumb-link:hover,
+.pkgDetail-breadcrumb-link:focus {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.pkgDetail-breadcrumb-separator {
+  margin: 0 8px; /* More space */
+  color: #adb5bd; /* Lighter separator */
+}
+
+.pkgDetail-breadcrumb-active {
+  font-weight: 500; /* Slightly bolder */
+  color: #495057; /* Darker gray */
+}
+
+/********************************************
+ * 3. TITLE SECTION & BOOK BUTTON
+ ********************************************/
+.pkgDetail-title-hero {
+  margin: 10px 0; /* Removed horizontal margin */
+  display: flex;
+  flex-direction: column; /* Stack title and button on small screens */
+  align-items: flex-start; /* Align left */
+  gap: 15px;
+}
+@media (min-width: 768px) {
+  .pkgDetail-title-hero {
+     flex-direction: row; /* Side-by-side on larger screens */
+     justify-content: space-between;
+     align-items: center;
+  }
+}
+
+
+.pkgDetail-title {
+  font-size: clamp(1.8rem, 5vw, 2.5rem); /* Responsive font size */
+  font-weight: 700;
+  color: #ff5757; /* Keep brand color */
+  margin: 0; /* Remove default margin */
+  line-height: 1.3;
+}
+
+.pkgDetail-book-btn {
+  /* margin-top removed, using gap now */
+  flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+.book-now-button {
+  background-color: #ff5757;
+  color: #fff;
+  border: none;
+  padding: 12px 25px; /* Adjusted padding */
+  font-size: 1.1rem;
+  font-weight: 600; /* Bolder text */
+  text-transform: uppercase;
+  letter-spacing: 0.5px; /* Slight spacing */
+  border-radius: 50px; /* Pill shape */
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  display: inline-flex; /* Align icon if added */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.book-now-button:hover,
+.book-now-button:focus {
+  background-color: #e64b4b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 87, 87, 0.4); /* Add shadow on hover */
+  outline: none;
+}
+
+.book-now-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+
+/********************************************
+ * 4. MAIN CONTENT LAYOUT
+ ********************************************/
+.pkgDetail-content {
+  display: flex;
+  flex-direction: column; /* Default stack */
+  gap: 30px;
+  padding: 25px;
+  max-width: 1200px; /* Max container width */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 992px) { /* Apply side-by-side layout on larger screens */
+    .pkgDetail-content {
+        flex-direction: row;
+        gap: 40px; /* Increase gap */
+        padding: 30px;
+    }
+}
+
+.pkgDetail-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* Space between gallery, text, tabs */
+}
+@media (min-width: 992px) {
+    .pkgDetail-main {
+        width: 70%; /* Adjust ratio as needed */
+        flex-shrink: 0;
+    }
+}
+
+.pkgDetail-sidebar {
+  width: 100%;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  align-self: flex-start; /* Prevent stretching */
+}
+@media (min-width: 992px) {
+    .pkgDetail-sidebar {
+        width: 30%; /* Adjust ratio */
+        position: sticky; /* Make sidebar sticky */
+        top: 20px; /* Adjust top offset */
+    }
+}
+
+/********************************************
+ * 5. IMAGE GALLERY & BENTO GRID
+ ********************************************/
+ .pkgDetail-image-gallery {
+  width: 100%;
+ }
+
+ .bento-grid {
+  display: grid;
+  gap: 8px; /* Slightly smaller gap */
+  border-radius: 10px;
+  overflow: hidden;
+ }
+
+ .bento-item {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 6px; /* Rounded item corners */
+  background-color: #e9ecef; /* Lighter placeholder bg */
+  transition: transform 0.2s ease-out;
+ }
+
+ .bento-item:focus {
+     outline: 2px solid #007bff;
+     outline-offset: 2px;
+ }
+ .bento-item:focus:not(:focus-visible) { /* Remove outline if not keyboard focused */
+     outline: none;
+ }
+
+
+ .bento-item img.bento-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block; /* Remove extra space below image */
+  transition: transform 0.3s ease, filter 0.3s ease;
+ }
+
+ .bento-item:hover img.bento-image {
+  transform: scale(1.03);
+  filter: brightness(1.05);
+ }
+
+ /* Placeholder for broken images within bento items */
+ .bento-item-error-placeholder {
+     display: none; /* Hidden by default */
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background-color: #f8f9fa;
+     color: #6c757d;
+     font-size: 0.9rem;
+     text-align: center;
+     padding: 10px;
+     align-items: center;
+     justify-content: center;
+ }
+
+ .bento-item.image-error .bento-item-error-placeholder {
+     display: flex; /* Show placeholder when image fails */
+ }
+
+
+/* Layout for 5 images (1 large, 4 small) */
+.bento-grid-5 {
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, minmax(150px, 1fr)); /* Min height, adjust as needed */
+  aspect-ratio: 16 / 9;
+}
+.bento-grid-5 .bento-item-1 { grid-column: 1 / 3; grid-row: 1 / 3; } /* Main 2x2 */
+.bento-grid-5 .bento-item-2 { grid-column: 3 / 4; grid-row: 1 / 2; }
+.bento-grid-5 .bento-item-3 { grid-column: 4 / 5; grid-row: 1 / 2; }
+.bento-grid-5 .bento-item-4 { grid-column: 3 / 4; grid-row: 2 / 3; }
+.bento-grid-5 .bento-item-5 { grid-column: 4 / 5; grid-row: 2 / 3; }
+
+
+/* Layout for 4 images (2x2 grid) */
+ .bento-grid-4 {
+   grid-template-columns: repeat(2, 1fr);
+   grid-template-rows: repeat(2, minmax(150px, 1fr));
+   aspect-ratio: 4 / 3; /* More square-ish */
+ }
+
+/* Layout for 3 images (1 large left, 2 small right) */
+.bento-grid-3 {
+  grid-template-columns: repeat(3, 1fr); /* Use 3 columns for better ratio */
+  grid-template-rows: repeat(2, minmax(150px, 1fr));
+  aspect-ratio: 16 / 9;
+}
+.bento-grid-3 .bento-item-1 { grid-column: 1 / 3; grid-row: 1 / 3; } /* Large 2x2 */
+.bento-grid-3 .bento-item-2 { grid-column: 3 / 4; grid-row: 1 / 2; } /* Top right */
+.bento-grid-3 .bento-item-3 { grid-column: 3 / 4; grid-row: 2 / 3; } /* Bottom right */
+
+/* Layout for 2 images (Side by side) */
+.bento-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: minmax(200px, 1fr); /* Single row */
+  aspect-ratio: 16 / 7; /* Wider aspect ratio */
+}
+
+/* Layout for 1 image */
+.bento-grid-1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(250px, 1fr);
+  aspect-ratio: 16 / 9; /* Standard single image ratio */
+}
+
+/* Style for the "+X More" overlay */
+.bento-item-more {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Darker overlay */
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1em;
+  font-weight: 600;
+  border-radius: 6px; /* Match item radius */
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.3s ease;
+  pointer-events: none; /* Prevent interaction with overlay */
+}
+ /* Show overlay on the designated item */
+ .bento-item-5 .bento-item-more { /* If item 5 holds the 'more' */
+    opacity: 1;
+ }
+ /* Optionally show on hover as well */
+ .bento-item:hover .bento-item-more {
+     opacity: 1;
+ }
+
+/* Fallback single image */
+.single-image-container {
+   width: 100%;
+   max-height: 550px; /* Limit height */
+   border-radius: 10px;
+   overflow: hidden;
+   position: relative; /* For error placeholder */
+   background-color: #e9ecef;
+}
+.pkgDetail-image-single {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   display: block;
+}
+.single-image-container.image-error .bento-item-error-placeholder {
+    display: flex; /* Show if single image fails */
+}
+
+/* Placeholder for no images at all */
+.no-image-placeholder {
+   width: 100%;
+   height: 300px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   background-color: #f8f9fa;
+   color: #6c757d;
+   border-radius: 10px;
+   font-style: italic;
+   border: 1px dashed #dee2e6;
+}
+
+/********************************************
+ * 6. IMAGE LIGHTBOX
+ ********************************************/
+ .lightbox-overlay {
+  position: fixed;
+  inset: 0; /* Replaces top, left, right, bottom */
+  background-color: rgba(10, 10, 10, 0.9); /* Slightly darker overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+  padding: 15px; /* Padding around the edge */
+  animation: fadeIn 0.3s ease-out; /* Fade-in animation */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox-container {
+  position: relative;
+  max-width: 95vw; /* Limit width */
+  max-height: 90vh; /* Limit height */
+  display: flex; /* Center image */
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* Ensure whole image is visible */
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4); /* Add shadow */
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  background: rgba(30, 30, 30, 0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  width: 44px; /* Slightly larger buttons */
+  height: 44px;
+  line-height: 44px;
+  z-index: 1101; /* Above image */
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover,
+.lightbox-close:focus,
+.lightbox-prev:focus,
+.lightbox-next:focus {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.05);
+  outline: none;
+}
+
+.lightbox-close {
+  top: -15px; /* Position slightly outside */
+  right: -15px;
+}
+
+.lightbox-prev {
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-next {
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-counter {
+   position: absolute;
+   bottom: 10px;
+   left: 50%;
+   transform: translateX(-50%);
+   background-color: rgba(0, 0, 0, 0.7);
+   color: #fff;
+   padding: 4px 12px; /* Adjust padding */
+   border-radius: 15px; /* Pill shape */
+   font-size: 0.9rem;
+   z-index: 1101;
+   user-select: none; /* Prevent text selection */
+}
+
+
+/********************************************
+ * 7. TEXT & DESCRIPTIONS
+ ********************************************/
+.pkgDetail-text {
+  /* No specific styles needed here unless overriding */
+}
+
+.pkgDetail-subtitle {
+  font-size: 1.5rem; /* Slightly smaller subtitle */
+  font-weight: 600;
+  margin-bottom: 15px;
+  margin-top: 10px; /* Add some top margin */
+  color: #343a40; /* Darker gray */
+}
+
+.pkgDetail-description {
+  font-size: 1rem;
+  color: #495057;
+  margin-bottom: 25px;
+  /* hyphens: auto; /* Improve justification */
+  text-align: justify;
+}
+.pkgDetail-description p { /* Target paragraphs within if using dangerouslySetInnerHTML */
+    margin-bottom: 1em;
+    text-align: justify;
+}
+.pkgDetail-description p:last-child {
+    margin-bottom: 0;
+}
+
+
+/********************************************
+ * 8. ADDITIONAL SERVICES
+ ********************************************/
+.pkgDetail-additional-services {
+  margin-top: 25px;
+  margin-bottom: 25px;
+  padding: 20px;
+  background-color: #f8f9fa; /* Light background */
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.pkgDetail-additional-services h3 {
+  margin-top: 0; /* Remove top margin */
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #343a40;
+}
+
+.pkgDetail-additional-services-list {
+  list-style: none; /* Remove default list style */
+  padding: 0;
+  margin: 0;
+  display: grid; /* Use grid for layout */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Responsive columns */
+  gap: 15px;
+}
+
+.pkgDetail-additional-service-item {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between icon and text */
+  padding: 8px 12px;
+  background-color: #fff; /* White background for items */
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+  font-size: 0.95rem;
+  color: #495057;
+  transition: box-shadow 0.2s ease;
+}
+.pkgDetail-additional-service-item:hover {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+}
+
+.pkgDetail-additional-service-icon {
+  font-size: 1.5rem; /* Adjust icon size */
+  color: #ff5757; /* Brand color */
+  flex-shrink: 0; /* Prevent icon shrinking */
+}
+
+.pkgDetail-additional-service-name {
+    flex-grow: 1; /* Allow text to take available space */
+    word-break: break-word; /* Prevent long text overflow */
+}
+
+
+/********************************************
+ * 9. TABS
+ ********************************************/
+.tabs-container {
+  margin-top: 30px;
+  border-radius: 8px;
+  overflow: hidden; /* Clip content to border radius */
+  background-color: #fff;
+  border: 1px solid #dee2e6; /* Subtle border */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+}
+
+.tabs-header {
+  display: flex;
+  background-color: #f8f9fa; /* Light header */
+  border-bottom: 1px solid #dee2e6;
+  overflow-x: auto; /* Allow horizontal scroll on small screens */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  scrollbar-width: none; /* Hide scrollbar (Firefox) */
+}
+.tabs-header::-webkit-scrollbar { /* Hide scrollbar (Chrome, Safari) */
+    display: none;
+}
+
+
+.tab-item {
+  flex: 1 0 auto; /* Allow shrinking but not growing beyond content, auto basis */
+  padding: 14px 20px; /* Adjust padding */
+  font-size: 1rem;
+  font-weight: 600;
+  color: #495057; /* Darker gray */
+  text-align: center;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  border-bottom: 3px solid transparent; /* Reserve space for active border */
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap; /* Prevent wrapping */
+  position: relative; /* For focus outline */
+}
+.tab-item:hover {
+  background-color: #e9ecef; /* Lighter hover */
+  color: #343a40;
+}
+.tab-item:focus {
+    outline: none; /* Remove default outline */
+    z-index: 1; /* Bring focused item above others */
+}
+ .tab-item:focus-visible { /* Show outline only for keyboard focus */
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.5); /* Focus ring */
+    border-radius: 4px 4px 0 0;
+ }
+
+.tab-item.active {
+  color: #ff5757; /* Brand color */
+  background-color: #fff; /* Match content background */
+  border-bottom-color: #ff5757;
+}
+
+.tabs-content {
+  padding: 25px; /* More padding */
+  background-color: #fff;
+}
+
+.tab-panel {
+    outline: none; /* Remove outline when panel receives focus */
+}
+.tab-panel:not(.active) {
+    display: none; /* Hide inactive panels */
+}
+
+.itinerary-list, .section-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Space between items */
+}
+
+/********************************************
+ * 10. ITINERARY BOXES
+ ********************************************/
+.itinerary-box {
+  background-color: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 20px;
+  /* Removed width: 100% as list container handles it */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease;
+}
+ .itinerary-box:hover {
+     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.06);
+ }
+
+.itinerary-header {
+  display: flex;
+  align-items: flex-start; /* Align items top */
+  gap: 15px; /* Space between day box and heading */
+  margin-bottom: 15px; /* Space below header */
+}
+
+.itinerary-day-box {
+  background-color: #ff5757;
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 12px; /* Adjust padding */
+  border-radius: 6px;
+  min-width: 80px; /* Ensure minimum width */
+  text-align: center;
+  flex-shrink: 0; /* Prevent shrinking */
+  font-size: 0.9rem;
+}
+
+.itinerary-heading {
+  display: flex;
+  align-items: center; /* Align icon and title */
+  gap: 10px; /* Space between icon and title */
+  flex-grow: 1; /* Allow heading to take space */
+  padding-top: 5px; /* Align better with day box */
+  flex-wrap: wrap; /* Allow title/time to wrap if needed */
+}
+
+.itinerary-icon {
+  font-size: 1.5rem; /* Adjust icon size */
+  color: #ff5757; /* Brand color */
+  flex-shrink: 0;
+  margin-top: -2px; /* Fine-tune vertical alignment */
+}
+
+.itinerary-title {
+  font-size: 1.1rem; /* Title size */
+  font-weight: 600;
+  color: #343a40; /* Darker gray */
+  margin-right: 5px; /* Space between title and time */
+}
+
+.itinerary-time {
+    font-size: 0.9rem;
+    color: #6c757d;
+    /* margin-left: 5px; /* Space before time */
+    font-weight: normal;
+    white-space: nowrap; /* Prevent time from wrapping */
+}
+
+.itinerary-content {
+  font-size: 0.95rem;
+  color: #495057;
+  line-height: 1.7; /* Improve readability */
+  padding-left: 95px; /* Indent content relative to day box + gap */
+}
+.itinerary-content p {
+    margin-bottom: 0.8em;
+    text-align: justify;
+}
+.itinerary-content p:last-child {
+    margin-bottom: 0;
+}
+.itinerary-content ul,
+.itinerary-content ol {
+    padding-left: 20px;
+    margin-top: 0.5em;
+    margin-bottom: 1em;
+}
+.itinerary-content li {
+    margin-bottom: 0.4em;
+    line-height: 1.7;
+}
+
+/* Style for plain text itinerary items if used */
+.plain-text-itinerary {
+    font-size: 0.95rem;
+    color: #495057;
+    line-height: 1.7;
+    padding: 15px 20px; /* Add padding */
+}
+
+
+/********************************************
+ * 11. SECTION BOXES (POLICIES & SUMMARIES)
+ ********************************************/
+.section-box {
+  background-color: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 20px;
+  /* Removed width: 100% */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px; /* Space between icon and title */
+}
+
+.section-icon {
+  font-size: 1.5rem;
+  color: #ff5757;
+  flex-shrink: 0;
+  margin-top: -2px; /* Fine-tune alignment */
+}
+
+.section-title-details {
+  font-size: 1.2rem; /* Adjust size */
+  font-weight: 600;
+  color: #343a40; /* Darker title */
+  margin: 0; /* Remove default margin */
+}
+
+.section-body {
+  font-size: 0.95rem;
+  color: #495057;
+  line-height: 1.7;
+  padding-left: calc(1.5rem + 12px); /* Indent based on icon size + gap */
+  text-align: justify;
+}
+.section-body.section-body-no-heading {
+  padding-left: 0; /* No indent if no heading */
+}
+
+/* Improve list styling within sections */
+.section-body ul,
+.section-body ol {
+  padding-left: 25px; /* Indent lists */
+  margin-top: 0.5em;
+  margin-bottom: 1em;
+  list-style-position: outside;
+}
+
+.section-body li {
+  margin-bottom: 0.5em;
+  line-height: 1.7;
+}
+
+.section-body p {
+    margin-bottom: 1em;
+}
+.section-body p:last-child {
+     margin-bottom: 0;
+}
+
+
+/********************************************
+ * 12. SIDEBAR
+ ********************************************/
+ /* Styles from section 4 already cover positioning */
+
+.pkgDetail-sidebar-title {
+  font-size: 1.4rem; /* Adjust title size */
+  margin-bottom: 20px; /* More space below title */
+  color: #343a40;
+  font-weight: 600;
+  border-bottom: 1px solid #dee2e6; /* Add separator */
+  padding-bottom: 10px;
+}
+
+.pkgDetail-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.pkgDetail-sidebar-link {
+  text-decoration: none;
+  color: inherit; /* Inherit color */
+  display: block; /* Make link take full card area */
+  border-radius: 8px; /* Match card radius */
+  transition: background-color 0.2s ease;
+}
+.pkgDetail-sidebar-link:hover,
+.pkgDetail-sidebar-link:focus {
+    background-color: #f8f9fa; /* Light background on hover/focus */
+    outline: none; /* Remove default outline */
+}
+.pkgDetail-sidebar-link:focus .pkgDetail-card { /* Add focus style to card */
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.5);
+}
+
+
+.pkgDetail-card {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Space between image and data */
+  background: transparent; /* Use link background for hover */
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid #e9ecef; /* Subtle border */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* No hover effect on card itself, handled by link */
+
+.pkgDetail-card-image {
+  width: 90px; /* Slightly larger image */
+  height: 75px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0; /* Prevent image shrinking */
+  background-color: #e9ecef; /* Placeholder bg */
+}
+
+.pkgDetail-card-data {
+  flex: 1; /* Take remaining space */
+  min-width: 0; /* Allow text to wrap correctly */
+}
+
+.pkgDetail-card-title {
+  font-size: 1rem;
+  font-weight: 600; /* Bold title */
+  margin: 0 0 5px;
+  color: #343a40;
+  line-height: 1.3; /* Adjust line height */
+  /* Prevent long titles from breaking layout (optional) */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Limit to 2 lines */
+  -webkit-box-orient: vertical;
+}
+
+.pkgDetail-card-time {
+  font-size: 0.85rem;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  gap: 5px; /* Space between icon and date */
+  margin: 0; /* Reset margin */
+}
+
+.pkgDetail-card-icon {
+   /* No specific styles needed unless customizing icon appearance */
+   line-height: 1; /* Align icon better */
+}
+
+.sidebar-error {
+    color: #dc3545;
+    font-size: 0.9rem;
+}
+
+
+/********************************************
+ * 13. MODAL / POPUP (BOOKING)
+ ********************************************/
+.custom-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.65); /* Slightly darker */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px; /* Padding for smaller screens */
+  animation: fadeIn 0.2s ease-out;
+}
+
+.custom-popup-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 25px 30px; /* Adjust padding */
+  width: 100%; /* Full width on small screens */
+  max-width: 480px; /* Max width */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  max-height: 90vh; /* Limit height */
+  overflow-y: auto; /* Allow scroll if content exceeds height */
+}
+
+.custom-popup-container h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #343a40;
+}
+
+.custom-popup__close {
+  position: absolute;
+  top: 12px; /* Adjust position */
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 1.6rem; /* Larger close icon */
+  cursor: pointer;
+  color: #6c757d; /* Gray color */
+  padding: 5px; /* Easier to click */
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+.custom-popup__close:hover,
+.custom-popup__close:focus {
+  color: #343a40; /* Darker on hover/focus */
+  outline: none;
+}
+
+.custom-popup__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* Increase gap */
+  margin-top: 15px;
+}
+
+.custom-popup__form label {
+  font-size: 0.9rem; /* Adjust label size */
+  color: #495057; /* Darker label */
+  font-weight: 500; /* Slightly bolder */
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* Space between label and input */
+}
+
+.custom-popup__input {
+  padding: 10px 12px; /* Adjust padding */
+  border: 1px solid #ced4da; /* Standard border color */
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  line-height: 1.5;
+}
+
+.custom-popup__input:focus {
+  outline: none;
+  border-color: #80bdff; /* Blue focus border */
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Focus glow */
+}
+
+.custom-popup__input[type="text"][readOnly] {
+  background-color: #e9ecef; /* Disabled background */
+  cursor: default;
+  border-color: #ced4da;
+}
+.custom-popup__input[type="text"][readOnly]:focus {
+    box-shadow: none; /* Remove focus glow from readonly */
+}
+
+.custom-popup__btn {
+  background-color: #ff5757;
+  color: #fff;
+  border: none;
+  padding: 12px; /* Generous padding */
+  border-radius: 6px; /* Rounded button */
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  margin-top: 10px; /* Space above button */
+}
+
+.custom-popup__btn:hover:not(:disabled) {
+  background-color: #e64b4b;
+}
+
+.custom-popup__btn:disabled {
+  background-color: #fecaca; /* Lighter red when disabled */
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.custom-popup__message {
+  font-size: 0.95rem; /* Slightly larger message */
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 500;
+  padding: 10px;
+  border-radius: 4px;
+}
+.custom-popup__message.success {
+  color: #155724; /* Darker green */
+  background-color: #d4edda; /* Light green background */
+  border: 1px solid #c3e6cb;
+}
+.custom-popup__message.error {
+  color: #721c24; /* Darker red */
+  background-color: #f8d7da; /* Light red background */
+  border: 1px solid #f5c6cb;
+}
+
+/********************************************
+ * 14. SKELETON STATES
+ ********************************************/
+.modal-skeleton {
+  /* Styles for loading indicator when modal is lazy loading */
+  font-style: italic;
+  color: #6c757d;
+  text-align: center;
+}
+
+.skeleton-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.skeleton-image {
+  width: 90px;
+  height: 75px;
+  background-color: #e9ecef;
+  border-radius: 6px;
+  flex-shrink: 0;
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.skeleton-text-container {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   gap: 8px;
+   flex: 1;
+}
+
+.skeleton-text {
+  height: 18px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  width: 85%; /* Default width */
+}
+
+.skeleton-text.small {
+  height: 14px;
+  width: 60%; /* Shorter width for small text */
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+
+/********************************************
+ * 15. RESPONSIVE ADJUSTMENTS
+ ********************************************/
+
+/* Medium devices (tablets, less than 992px) */
+@media (max-width: 991.98px) {
+  .pkgDetail-sidebar {
+      position: static; /* Disable sticky */
+  }
+  /* Adjust bento grid layout for tablets if needed */
+  .bento-grid-5 {
+    grid-template-columns: repeat(3, 1fr);
+    aspect-ratio: 4/3;
+    grid-template-rows: repeat(2, minmax(120px, 1fr));
+  }
+  .bento-grid-5 .bento-item-1 { grid-column: 1 / 3; grid-row: 1 / 2; } /* Top wide */
+  .bento-grid-5 .bento-item-2 { grid-column: 3 / 4; grid-row: 1 / 2; }
+  .bento-grid-5 .bento-item-3 { grid-column: 1 / 2; grid-row: 2 / 3; }
+  .bento-grid-5 .bento-item-4 { grid-column: 2 / 3; grid-row: 2 / 3; }
+  .bento-grid-5 .bento-item-5 { grid-column: 3 / 4; grid-row: 2 / 3; }
+
+  .itinerary-content {
+      padding-left: 20px; /* Reduce indent */
+  }
+   .section-body {
+      padding-left: calc(1.5rem + 12px); /* Keep indent relative to potential icon */
+  }
+   .section-body.section-body-no-heading {
+      padding-left: 0;
+  }
+}
+
+/* Small devices (landscape phones, less than 768px) */
+@media (max-width: 767.98px) {
+  .pkgDetail-hero { padding: 15px 20px; }
+  .pkgDetail-title-hero { gap: 10px; }
+  .pkgDetail-title { font-size: clamp(1.6rem, 6vw, 2rem); }
+  .book-now-button { padding: 10px 20px; font-size: 1rem; }
+
+  .pkgDetail-content { padding: 20px; gap: 25px; }
+
+  /* Simplify bento grid */
+  .bento-grid { gap: 5px; }
+  .bento-grid-5, .bento-grid-4, .bento-grid-3 {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto; /* Let content define row height */
+      aspect-ratio: 1/1; /* Square aspect */
+  }
+   .bento-grid-5 .bento-item-1,
+   .bento-grid-4 .bento-item-1,
+   .bento-grid-3 .bento-item-1 { grid-column: 1 / 3; grid-row: 1 / 2; } /* Top full width */
+
+   .bento-grid-5 .bento-item-2 { grid-column: 1 / 2; grid-row: 2 / 3; }
+   .bento-grid-5 .bento-item-3 { grid-column: 2 / 3; grid-row: 2 / 3; }
+   .bento-grid-5 .bento-item-4 { grid-column: 1 / 2; grid-row: 3 / 4; }
+   .bento-grid-5 .bento-item-5 { grid-column: 2 / 3; grid-row: 3 / 4; }
+   .bento-grid-5 { grid-template-rows: repeat(3, minmax(100px, auto)); } /* Adjust rows */
+
+   .bento-grid-4 { grid-template-rows: repeat(2, minmax(120px, auto)); }
+   .bento-grid-4 .bento-item-2 { grid-column: 1 / 2; grid-row: 2/3; }
+   .bento-grid-4 .bento-item-3 { grid-column: 2 / 3; grid-row: 2/3; }
+   /* Hide 4th item in 2x2 grid example if only 3 items */
+   .bento-grid-3 .bento-item-4 { display: none; }
+
+
+   /* Adjust lightbox controls */
+  .lightbox-close, .lightbox-prev, .lightbox-next { width: 38px; height: 38px; font-size: 1.3rem; }
+  .lightbox-close { top: 5px; right: 5px; }
+  .lightbox-prev { left: 5px; }
+  .lightbox-next { right: 5px; }
+
+  /* Tab header adjustments */
+  .tab-item { padding: 12px 15px; font-size: 0.95rem; }
+
+  .itinerary-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .itinerary-day-box { min-width: auto; padding: 6px 10px; }
+  .itinerary-content { padding-left: 0; margin-top: 10px; }
+  .section-body { padding-left: 0; margin-top: 10px; }
+}
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+  .pkgDetail-hero { padding: 15px; }
+  .pkgDetail-breadcrumb { font-size: 0.8rem; }
+  .pkgDetail-breadcrumb-separator { margin: 0 5px; }
+
+  .pkgDetail-content { padding: 15px; }
+
+  .pkgDetail-card { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .pkgDetail-card-image { width: 100%; height: 160px; }
+  .pkgDetail-card-data { margin-left: 0; width: 100%; }
+
+  /* Single column bento grid */
+  .bento-grid { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .bento-grid .bento-item {
+       grid-column: auto;
+       grid-row: auto;
+       min-height: 180px; /* Min height for single column items */
+  }
+  /* Show fewer items on very small screens */
+  .bento-item:nth-child(n+4) { /* Hide items 4 and 5 */
+      display: none;
+  }
+   /* Show 'More' on 3rd item if applicable */
+  .bento-grid-5 .bento-item-3 .bento-item-more,
+  .bento-grid-4 .bento-item-3 .bento-item-more {
+     /* Add JS logic here if needed, or use CSS :has() in future */
+  }
+   /* Ensure overlay shows if item 3 is the last *visible* one and there are more */
+   /* This requires JS or more complex CSS depending on exact requirement */
+   /* Simplified: Show overlay on item 3 if it exists and total images > 3 */
+   .bento-item:nth-child(3).has-more-images .bento-item-more {
+        /* You would need JS to add 'has-more-images' class if allImages.length > 3 */
+        /* opacity: 1; */
+   }
+
+
+  .custom-popup-container { padding: 20px; }
+  .custom-popup__form { gap: 15px; }
+  .custom-popup__input { font-size: 0.95rem; }
+  .custom-popup__btn { font-size: 1rem; }
+
+  .tabs-content { padding: 15px; }
+  .itinerary-box, .section-box { padding: 15px; }
+}

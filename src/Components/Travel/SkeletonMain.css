@@ -1,0 +1,69 @@
+/* Base skeleton styles */
+.skeleton-unique {
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  margin: 8px 0;
+  animation: pulse-unique 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-unique {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+
+.skeleton-main-unique .skeleton-title-large-unique {
+  width: 70%;
+  height: 32px;
+  margin-bottom: 16px;
+}
+.skeleton-main-unique .skeleton-paragraph-unique .skeleton-line-unique {
+  height: 16px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+/* Booking modal skeleton */
+.skeleton-modal-unique {
+  height: 100vh;
+}
+.skeleton-modal-unique .skeleton-header-unique {
+  width: 50%;
+  height: 24px;
+  margin-bottom: 16px;
+}
+.skeleton-modal-unique .skeleton-line-unique {
+  height: 16px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.skeleton-modal-unique .skeleton-button-unique {
+  width: 30%;
+  height: 36px;
+  margin-top: 12px;
+}
+
+/* Slider skeleton */
+.skeleton-slider-unique {
+  height: 100vh;
+}
+.skeleton-slider-unique .skeleton-image-unique {
+  width: 100%;
+  height: 300px;
+}
+
+/* Sidebar skeleton */
+.skeleton-sidebar-unique {
+  height: 100vh;
+}
+.skeleton-sidebar-unique .skeleton-title-unique {
+  width: 60%;
+  height: 24px;
+  margin-bottom: 16px;
+}
+.skeleton-sidebar-unique .skeleton-item-unique {
+  width: 100%;
+  height: 80px;
+  margin-bottom: 12px;
+}

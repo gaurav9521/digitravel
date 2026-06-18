@@ -1,0 +1,99 @@
+.international-container {
+    position: relative;
+    margin: 30px auto;
+    padding: 20px;
+    max-width: 1400px;
+    width: 90%;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+      rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+    border-radius: 20px;
+    text-align: start;
+  }
+  
+  .international-heading {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #ff5757;
+  }
+  
+  .international-subheading {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: -5px;
+    margin-bottom: 20px;
+  }
+  
+  /* Wrapper to position carousel controls */
+  .carousel-wrapper {
+    position: relative;
+  }
+  
+  .int-carousel-controls {
+    position: absolute;
+    top: -45px;
+    right: 10px;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+  }
+  
+  /* Unique carousel button classes for IndiaTourList */
+  .int-carousel-button {
+    background: #ff5757;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+  }
+  /* Horizontal list container (carousel) */
+  .international-list {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none; /* Firefox */
+  }
+  .international-list::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+  
+  /* Each card */
+  .international-card {
+    flex-shrink: 0;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .international-image {
+    width: 130px;
+    height: 210px;
+    object-fit: cover;
+  }
+  
+  .international-name {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 8px;
+    margin-top: -46px;
+    background: rgb(0, 0, 0);
+    background: linear-gradient(180deg, rgba(0,0,0,0.003) 0%, rgba(0,0,0,1) 100%);
+    z-index: 2;
+    position: relative;
+    width: 130px;
+    color: white;
+    text-align: start;
+  }
+  

@@ -1,0 +1,530 @@
+/* --- Optional: CSS Variables for Consistency --- */
+:root {
+  --primary-color: #ff5757; /* Example: Blue */
+  --secondary-color: #6c757d; /* Example: Gray */
+  --text-color: #333;
+  --text-color-light: #555;
+  --background-color: #f8f9fa;
+  --card-background: #ffffff;
+  --border-color: #dee2e6;
+  --shadow-light: 0 2px 5px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --border-radius: 8px;
+  --spacing-xs: 0.25rem; /* 4px */
+  --spacing-sm: 0.5rem;  /* 8px */
+  --spacing-md: 1rem;    /* 16px */
+  --spacing-lg: 1.5rem;  /* 24px */
+  --spacing-xl: 2rem;    /* 32px */
+}
+
+/* --- General Page Structure --- */
+.search-result-page-container {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  min-height: 100vh;
+}
+
+/* --- Hero Section --- */
+.search-result-hero {
+  position: relative;
+  width: 100%;
+  height: 40vh; /* Adjust height as needed */
+  min-height: 250px;
+  max-height: 400px;
+  overflow: hidden;
+  background-color: var(--secondary-color); /* Fallback background */
+}
+
+.search-result-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Crop image nicely */
+  object-position: center;
+}
+
+.search-result-hero-overlay {
+  position: absolute;
+  inset: 0; /* Covers the entire hero area */
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)); /* Darker overlay */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: var(--spacing-lg);
+  color: #fff;
+}
+
+.search-result-hero-title {
+  font-size: clamp(1.8rem, 5vw, 2.8rem); /* Responsive font size */
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.search-result-hero-subtitle {
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  max-width: 600px;
+  font-weight: 300;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Fallback Header (if no hero) */
+.search-results-header.fallback-header {
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  background-color: var(--card-background);
+  border-bottom: 1px solid var(--border-color);
+}
+.fallback-header .search-result-heading {
+   margin-bottom: 0;
+   font-size: 1.8rem;
+   font-weight: 600;
+   color: var(--primary-color);
+}
+
+/* --- Mobile Filter Buttons --- */
+.mobile-filter-button-container {
+  display: none; /* Hidden on desktop by default */
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--card-background);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0; /* Stick to top when scrolling on mobile */
+  z-index: 900; /* Below mobile overlay */
+  gap: var(--spacing-sm);
+}
+
+.mobile-filter-button,
+.mobile-reset-button {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-filter-button {
+  background-color: var(--primary-color);
+  color: white;
+}
+.mobile-filter-button:hover {
+  background-color: darken(var(--primary-color), 10%);
+}
+
+.mobile-reset-button {
+  background-color: transparent;
+  color: var(--primary-color);
+}
+.mobile-reset-button:hover {
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+
+/* --- Main Content Layout (Sidebar + Results) --- */
+.search-content-area {
+  display: flex;
+  flex-direction: row; /* Sidebar left, results right */
+  padding: var(--spacing-lg);
+  gap: var(--spacing-lg);
+  max-width: 1400px; /* Limit max width */
+  margin: 0 auto; /* Center content */
+}
+
+/* --- Sidebar --- */
+.search-result-leftside {
+  flex: 0 0 280px; /* Fixed width sidebar */
+  /* Styles for FilterSidebar content go inside FilterSection.css */
+  /* Example structure if needed: */
+  /* background-color: var(--card-background); */
+  /* border-radius: var(--border-radius); */
+  /* padding: var(--spacing-md); */
+  /* box-shadow: var(--shadow-light); */
+  align-self: flex-start; /* Prevent stretching */
+  position: sticky; /* Keep sidebar visible */
+  top: 20px; /* Adjust spacing from top */
+  max-height: calc(100vh - 40px); /* Limit height and allow scrolling */
+  overflow-y: auto; /* Enable scroll if content exceeds height */
+}
+
+/* --- Main Results Area --- */
+.search-results-main {
+  flex: 1; /* Takes remaining space */
+  min-width: 0; /* Prevent overflow issues in flex */
+}
+
+.search-result-count {
+  font-size: 0.95rem;
+  color: var(--text-color-light);
+  margin-bottom: var(--spacing-lg);
+  text-align: right;
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px dashed var(--border-color);
+}
+
+/* --- Results List (Grid Layout) --- */
+.search-results-list {
+  display: grid;
+  /* Responsive columns: Min 300px wide, fill available space */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* --- Package Card Styling --- */
+.search-result-card-new {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-background);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  overflow: hidden; /* Clip image corners */
+  box-shadow: var(--shadow-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: inherit; /* Inherit text color */
+}
+
+.search-result-card-new:hover {
+  transform: translateY(-5px); /* Subtle lift effect */
+  box-shadow: var(--shadow-medium);
+}
+
+/* Card Image */
+.card-new-image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10; /* Consistent image aspect ratio */
+  background-color: #eee; /* Placeholder color */
+}
+
+.card-new-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Badges on Image */
+.card-badge {
+  position: absolute;
+  top: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-premium-badge {
+  left: var(--spacing-sm);
+  background-color: #ffc107; /* Example: Gold */
+  color: #333;
+}
+
+.card-discount-badge {
+  right: var(--spacing-sm);
+  background-color: #dc3545; /* Example: Red */
+}
+
+/* Card Data Section */
+.card-new-data {
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Allow this section to grow */
+  gap: var(--spacing-sm); /* Space between elements */
+}
+
+.card-new-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 var(--spacing-xs) 0; /* Bottom margin only */
+  color: var(--text-color);
+  /* Limit title lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 2.6em; /* Reserve space for 2 lines */
+}
+
+.card-new-info-line {
+  display: flex;
+  flex-wrap: wrap; /* Allow items to wrap */
+  gap: var(--spacing-md);
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-color-light);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid #eee; /* Subtle separator */
+}
+
+.card-info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.card-new-icon {
+  font-size: 0.9em; /* Slightly smaller icon */
+  color: var(--secondary-color);
+}
+
+/* Highlights */
+.card-new-highlights {
+  list-style: none;
+  padding: 0;
+  margin: var(--spacing-xs) 0;
+  font-size: 0.85rem;
+  color: var(--text-color-light);
+}
+
+.card-new-highlights li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.card-new-highlights .highlight-icon {
+  color: #28a745; /* Green checkmark */
+  flex-shrink: 0;
+}
+
+.card-new-highlights .more-highlights {
+  font-style: italic;
+  color: var(--secondary-color);
+  margin-left: calc(var(--spacing-sm) + 1em); /* Indent slightly */
+}
+
+/* Price Section */
+.card-new-price-section {
+  margin-top: var(--spacing-sm);
+  display: flex;
+  align-items: baseline; /* Align text baselines */
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.card-new-original-price {
+  font-size: 0.85rem;
+  color: var(--text-color-light);
+  text-decoration: line-through;
+}
+
+.card-new-offer-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.card-new-price-tag {
+  font-size: 0.8rem;
+  color: var(--text-color-light);
+}
+
+/* View Details Link */
+.card-new-details-prompt {
+  margin-top: auto; /* Pushes to the bottom */
+  padding-top: var(--spacing-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  align-self: flex-start; /* Don't stretch full width */
+  transition: color 0.2s ease;
+}
+.card-new-details-prompt:hover {
+    color: darken(var(--primary-color), 10%);
+}
+
+/* --- No Results State --- */
+.no-results-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  min-height: 40vh; /* Ensure it takes some space */
+  background-color: var(--card-background);
+  border-radius: var(--border-radius);
+}
+
+.no-results-animation {
+  max-width: 200px; /* Control animation size */
+  margin-bottom: var(--spacing-lg);
+}
+
+.no-results-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: var(--spacing-xs);
+}
+
+.no-results-suggestion {
+  font-size: 0.95rem;
+  color: var(--text-color-light);
+  margin-bottom: var(--spacing-lg);
+}
+
+.no-results-reset-button {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.no-results-reset-button:hover {
+  background-color: darken(var(--primary-color), 10%);
+}
+
+/* --- Mobile Filter Overlay --- */
+.mobile-filters-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6); /* Darker backdrop */
+  z-index: 1000;
+  display: flex;
+  justify-content: center; /* Center horizontally on larger mobile */
+  align-items: flex-end; /* Slide up from bottom */
+}
+
+.mobile-filters-container {
+  background-color: white;
+  width: 100%;
+  max-width: 500px; /* Limit width on larger screens */
+  max-height: 90vh; /* Limit height */
+  border-top-left-radius: 16px; /* Rounded corners */
+  border-top-right-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease-out; /* Slide animation */
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.mobile-filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-filters-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.close-mobile-filters {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--secondary-color);
+  padding: 0; /* Reset padding */
+  line-height: 1; /* Align icon better */
+}
+
+.mobile-filters-body {
+  padding: var(--spacing-md);
+  overflow-y: auto; /* Allow content to scroll */
+  flex-grow: 1; /* Take available space */
+}
+
+.mobile-filters-footer {
+  padding: var(--spacing-md);
+  border-top: 1px solid var(--border-color);
+}
+
+.mobile-apply-filters-button {
+  width: 100%;
+  padding: var(--spacing-md);
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.mobile-apply-filters-button:hover {
+    background-color: darken(var(--primary-color), 10%);
+}
+
+
+/* --- Responsiveness --- */
+
+/* Tablet and smaller */
+@media (max-width: 992px) {
+  .search-content-area {
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+  .search-result-leftside {
+    flex-basis: 240px; /* Slightly smaller sidebar */
+  }
+  .search-results-list {
+     /* Adjust grid for tablets if needed, e.g., ensure 2 columns */
+     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+     gap: var(--spacing-md);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .search-result-hero {
+    height: 30vh;
+    min-height: 200px;
+  }
+  .search-content-area {
+    flex-direction: column; /* Stack results below filters area trigger */
+    padding: 0; /* Remove padding, rely on inner elements */
+  }
+
+  .search-result-leftside {
+    display: none; /* Hide desktop sidebar */
+  }
+
+  .mobile-filter-button-container {
+    display: flex; /* Show mobile filter buttons */
+  }
+
+  .search-results-main {
+      padding: var(--spacing-md); /* Add padding back to main content area */
+  }
+
+   .search-results-list {
+     /* Ensure at least one column on small screens */
+     grid-template-columns: 1fr;
+     gap: var(--spacing-md);
+  }
+
+  .search-result-count {
+      text-align: left;
+      margin-bottom: var(--spacing-md);
+  }
+
+}

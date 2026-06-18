@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+
+.bookingdata-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.bookingdata-title {
+  text-align: center;
+  font-size: 35px;
+  font-family: 'League Spartan', sans-serif;
+  color: rgb(10, 10, 65);
+  margin-bottom: 20px;
+}
+
+.bookingdata-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.bookingdata-actions button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  background-color: #06c391;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.bookingdata-actions button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.bookingdata-actions button:hover:not(:disabled) {
+  background-color: #049c78;
+}
+
+.bookingdata-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bookingdata-table th,
+.bookingdata-table td {
+  border: 1px solid #e0e0e0;
+  padding: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.bookingdata-table th {
+  background-color: #f7f7f7;
+}
+
+.bookingdata-table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.bookingdata-table input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .bookingdata-table th,
+  .bookingdata-table td {
+    padding: 8px;
+    font-size: 12px;
+  }
+  
+  .bookingdata-title {
+    font-size: 28px;
+  }
+  
+  .bookingdata-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,242 @@
+/* Main container for hotel room detail */
+.hotelRoomDetail {
+    padding: 50px 0;
+    background-color: #f8f8f8;
+    background-image: url('https://res.cloudinary.com/dd8cg94ku/image/upload/v1736238046/Untitled_design_17_awlits.svg');
+    font-family: 'Arial', sans-serif;
+    color: #101010;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  
+  /* Hero section with breadcrumbs and title */
+  .room-detail-hero {
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(242, 177, 62);
+    padding: 30px;
+    border-radius: 10px;
+    border-color: #333;
+    border: solid;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 1200px;
+    margin-bottom: 40px;
+  }
+  
+  /* Breadcrumbs styling */
+  .room-title-top {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 5px;
+  }
+  
+  .room-title-top1 {
+    font-size: 24px;
+    color: #333;
+    font-weight: bold;
+  }
+  
+  /* Title of the room */
+  .main-room-detail-title-hero-h1 {
+    font-size: 36px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 30px;
+    text-transform: capitalize;
+  }
+  
+  /* Book now button container */
+  .book-btn-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* Button styles */
+  .btn-book {
+    padding: 15px 30px;
+    background-color: #f08a5d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn-book:hover {
+    background-color: #f15a29;
+    transform: scale(1.05);
+  }
+  
+  /* Room details section */
+  .room-details-sub {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 40px;
+    width: 80%;
+    max-width: 1200px;
+  }
+  
+  /* Detailed room information */
+  .detail {
+    width: 70%;
+    padding: 30px;
+    border-color: #333;
+    border: solid;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: rgb(242, 177, 62);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+  }
+  
+  /* Styling for the Quill content */
+  .room-quill {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+    text-align: justify;
+  }
+  
+  /* Short room data section */
+  .room-short-data {
+    width: 28%;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    border-color: #333;
+    border: solid;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-left: 20px;
+    position: sticky;
+    top: 20px;
+  }
+  
+  /* Carousel styling */
+  .room-card-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  
+  /* Other rooms section */
+  .details-d1-room {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  /* Details of each room card */
+  .details-room-card {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  
+  .details-room-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* Styling for the images inside room cards */
+  .room-card-image {
+    width: 120px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 15px;
+  }
+  
+  /* Room card title and info */
+  .details-room-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    transition: color 0.3s ease;
+  }
+  
+  .details-room-time {
+    font-size: 14px;
+    color: #777;
+    margin-top: 5px;
+  }
+  
+  .details-room-title:hover {
+    color: #f08a5d;
+  }
+  
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .room-details-sub {
+      flex-direction: column;
+      gap: 30px;
+      width: 80%;
+    }
+  
+    .detail {
+      width: 100%;
+      padding: 20px;
+    }
+  
+    .room-short-data {
+      width: 100%;
+      margin-left: 0;
+      position: relative;
+      top: 0;
+    }
+  }
+  
+  /* Slider carousel styling */
+  .slick-dots li button:before {
+    color: #f08a5d;
+    font-size: 14px;
+  }
+  
+  .slick-prev,
+  .slick-next {
+    font-size: 0px;
+    color: #f08a5d;
+  }
+  
+  .slick-prev:hover,
+  .slick-next:hover {
+    color: #f15a29;
+  }
+  .room-amenities-section {
+    margin-top: 20px;
+    text-align: start;
+  }
+  
+  .room-amenities-list {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  
+  .room-amenity {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #f8f8f8;
+    padding: 8px 12px;
+    border-radius: 5px;
+  }
+  
+  .amenity-icon {
+    color: #ff5757;
+  }
+  

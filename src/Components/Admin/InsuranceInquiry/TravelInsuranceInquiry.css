@@ -1,0 +1,42 @@
+.travel-inquiry-container {
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+  }
+  
+  .travel-inquiry-title {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .travel-inquiry-list {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .travel-inquiry-item {
+    background: #f7f7f7;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: background 0.3s ease;
+  }
+  
+  .travel-inquiry-item:hover {
+    background: #e9ecef;
+  }
+  
+  .travel-inquiry-no-data {
+    text-align: center;
+    color: #777;
+    font-size: 16px;
+  }
+  

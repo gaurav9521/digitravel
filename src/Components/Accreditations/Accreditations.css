@@ -1,0 +1,58 @@
+/* Accreditations.css */
+
+.accreditations-section {
+    font-family: sans-serif; /* Or your preferred font */
+    padding: 30px 20px;
+    border: 1px solid #e0e0e0; /* Optional subtle border */
+    border-radius: 8px;      /* Optional rounded corners */
+    margin: 20px auto;         /* Center the section on the page */
+    max-width: 900px;          /* Limit maximum width */
+    text-align: center;        /* Center heading */
+    background-color: #f9f9f9; /* Optional light background */
+  }
+  
+  .accreditations-section h2 {
+    margin-bottom: 30px; /* Space below the heading */
+    color: #333;
+    font-size: 1.8em; /* Adjust heading size as needed */
+  }
+  
+  .accreditations-images {
+    display: flex;           /* Use flexbox for layout */
+    flex-wrap: wrap;         /* Allow items to wrap onto the next line */
+    justify-content: center; /* Center items horizontally */
+    align-items: center;     /* Align items vertically */
+    gap: 25px;               /* Space between the images */
+  }
+  
+  .accreditation-logo {
+    max-width: 250px;  /* <<< KEY: Adjust this value to make logos smaller/larger */
+    height: auto;     /* Maintain aspect ratio */
+    flex-shrink: 0;   /* Prevent logos from shrinking too much */
+    object-fit: contain; /* Ensure the whole logo is visible */
+  }
+  
+  .accreditation-certificate {
+    max-width: 100%;   /* Make certificate responsive within its container */
+    max-height: 450px; /* Optional: Limit the maximum height */
+    height: auto;      /* Maintain aspect ratio */
+    border: 1px solid #ccc; /* Optional: slight border */
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.1); /* Optional: subtle shadow */
+    margin-top: 15px;  /* Add some space if it wraps below logos */
+    /* If you want the certificate to take full width when it wraps: */
+    flex-basis: 100%; /* Makes the certificate take full width on wrap */
+    order: 3;         /* Ensure certificate comes after logos if wrapping */
+  }
+  
+  /* Optional: Media query for smaller screens if needed */
+  @media (max-width: 600px) {
+    .accreditations-section h2 {
+      font-size: 1.5em;
+    }
+    .accreditations-images {
+      gap: 15px; /* Reduce gap on smaller screens */
+    }
+    .accreditation-logo {
+      max-width: 60px; /* Make logos slightly smaller on mobile */
+    }
+  }

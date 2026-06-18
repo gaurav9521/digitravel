@@ -1,0 +1,71 @@
+/* Main container for the booking page */
+.bookingPage {
+    padding: 50px;
+    background-color: #f8ea82;
+    background-image: url('https://res.cloudinary.com/dd8cg94ku/image/upload/v1736764523/4_4_a3lvoa.webp');
+    font-family: 'Poppins' ;
+    font-style: italic;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .bookingPageTitle {
+    font-size: 36px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 30px;
+  }
+  
+  /* Error message */
+  .error {
+    color: red;
+    margin-bottom: 20px;
+  }
+  
+  /* Booking form */
+  .bookingForm {
+    width: 100%;
+    max-width: 500px;
+    background-color: #fff;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+  }
+  
+  .formGroup {
+    margin-bottom: 20px;
+  }
+  
+  .formGroup label {
+    font-size: 16px;
+    color: #333;
+    display: block;
+    margin-bottom: 8px;
+  }
+  
+  .formGroup input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+  }
+  
+  .submitButton {
+    width: 100%;
+    padding: 15px;
+    background-color: #f08a5d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .submitButton:hover {
+    background-color: #f15a29;
+  }
+  

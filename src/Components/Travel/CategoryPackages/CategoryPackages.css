@@ -1,0 +1,377 @@
+/* Import Fonts (if not already global) */
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* General Page Styles */
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f8f9fa; /* Light background for contrast */
+  margin: 0; /* Ensure no default body margin */
+}
+
+.category-packages-page-container {
+  padding: 0; /* Remove padding from container if hero is full-width */
+  max-width: 1400px;
+  margin: 0 auto; /* Center content */
+}
+
+/* --- Hero Section Styles (Adapted from SearchResult) --- */
+.category-packages-hero {
+  position: relative;
+  width: 100%;
+  height: 40vh; /* Keep original height or adjust */
+  min-height: 280px; /* Minimum height */
+  overflow: hidden;
+  margin-bottom: 40px;
+  background-color: #eee; /* Placeholder bg if image fails */
+  /* Removed border-radius if it should span full width */
+}
+.category-packages-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(65%);
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+.category-packages-hero:hover .category-packages-hero-image {
+  filter: brightness(55%);
+  transform: scale(1.03);
+}
+.category-packages-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+  background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)); /* Adjusted gradient */
+  z-index: 2; /* Above image */
+}
+.category-packages-hero-title {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+.category-packages-hero-subtitle {
+  font-size: 1.3rem;
+  font-weight: 300;
+  max-width: 600px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+/* Basic Header (Fallback if no hero image) */
+.category-packages-basic-header {
+  padding: 40px 20px;
+  text-align: center;
+  background-color: #e9ecef; /* Light background */
+  margin-bottom: 40px;
+}
+.category-packages-basic-header h1 {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 2.5rem;
+  color: #343a40;
+  margin: 0;
+}
+
+
+/* --- Main Content Area --- */
+.category-packages-content-area {
+  padding: 0 20px 40px 20px; /* Add padding for content below hero */
+}
+
+.category-packages-main {
+  width: 100%; /* Full width as there's no sidebar */
+  max-width: 1400px; /* Consistent max width */
+  margin: 0 auto; /* Center */
+}
+
+.category-packages-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.category-packages-heading {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #343a40;
+  margin: 0;
+}
+
+.category-packages-count {
+  font-size: 0.95rem;
+  color: #6c757d;
+}
+
+/* --- Package List (Grid Layout) --- */
+.category-packages__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Responsive columns */
+  gap: 30px; /* Gap between cards */
+  padding: 0; /* Remove default padding if any */
+  margin: 0; /* Remove default margin if any */
+  list-style: none; /* Ensure no list bullets */
+}
+
+/* --- Card Styles (Copied & adapted from SearchResult.css) --- */
+/* Use a distinct class name or reuse search-result-card-new if identical styling is desired */
+.category-package-card { /* Renamed for clarity, but styles are the same */
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #343a40;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative; /* For premium badge positioning */
+}
+
+.category-package-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card-new-image-container { /* Keeping internal class names */
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-new-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.category-package-card:hover .card-new-image {
+  transform: scale(1.05);
+}
+
+.card-premium-badge-category {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  z-index: 1;
+}
+
+.card-new-data {
+  padding: 15px 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-new-title {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+  color: #212529;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 2.6em; /* Approx 2 lines */
+}
+
+/* Style for combined duration/type/class */
+.card-new-duration {
+  font-size: 0.85rem; /* Slightly smaller */
+  color: #6c757d;
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping */
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.card-new-duration-child {
+  border: 0.5px solid #ccc;
+  padding: 2px 8px; /* Adjust padding */
+  border-radius: 3px;
+  background-color: #f8f9fa; /* Light background */
+  /* Removed box-shadow for cleaner look */
+  display: inline-flex; /* Use inline-flex */
+  align-items: center;
+  white-space: nowrap; /* Prevent text wrapping within the badge */
+}
+
+/* Icon styles (general and specific) */
+.card-new-icon {
+  color: #007bff;
+  font-size: 1em;
+}
+.highlight-icon-category {
+  color: #28a745; /* Green check */
+  font-size: 0.9em;
+  flex-shrink: 0;
+  margin-right: 6px; /* Space between icon and text */
+  margin-top: -26px;
+}
+
+
+
+.pack-card-new-highlights ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+    display: grid; /* Use grid within UL for columns */
+    grid-template-columns: 2fr 2fr; /* Responsive columns for highlights */
+    gap: 5px 10px; /* Row and column gap */
+}
+
+.pack-card-new-highlights li {
+  display: flex;
+  align-items: center; /* Vertically center icon and text */
+  gap: 0; /* Reset gap, handled by icon margin */
+  margin-bottom: 5px;
+}
+.pack-card-new-highlights li span {
+  text-align: left;
+  flex-grow: 1; /* Allow text to take space */
+}
+
+
+/* Price Section */
+.card-new-price-section {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end; /* Align price to the right */
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-new-offer-price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #dc3545;
+}
+
+.card-new-original-price {
+  font-size: 0.9rem;
+  text-decoration: line-through;
+  color: #6c757d;
+}
+.card-new-price-tag {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* View Details Prompt (optional) */
+.card-new-details-prompt {
+    display: none; /* Hidden by default */
+    /* You can optionally show on hover like in SearchResult if desired */
+}
+
+
+/* --- No Results Styles --- */
+.category-no-results {
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.category-no-results p {
+  font-size: 1.1rem;
+  color: #6c757d;
+  margin-bottom: 15px;
+}
+.category-no-results-button {
+   display: inline-block; /* Align button properly */
+   background-color: #007bff;
+   color: white;
+   border: none;
+   padding: 10px 20px;
+   border-radius: 5px;
+   cursor: pointer;
+   font-size: 1rem;
+   text-decoration: none;
+   transition: background-color 0.2s ease;
+   margin-top: 10px;
+}
+.category-no-results-button:hover {
+  background-color: #0056b3;
+}
+
+
+/* --- Responsive Styles --- */
+@media (max-width: 992px) {
+     .category-packages__list {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Adjust card width */
+      gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+   .category-packages-hero {
+      height: 30vh; /* Smaller hero */
+      min-height: 220px;
+   }
+   .category-packages-hero-title {
+     font-size: 2rem;
+   }
+   .category-packages-hero-subtitle {
+     font-size: 1.1rem;
+   }
+   .category-packages-heading {
+     font-size: 1.5rem;
+   }
+   .category-packages-count {
+     font-size: 0.9rem;
+   }
+}
+
+@media (max-width: 480px) {
+    .category-packages__list {
+        /* Single column on very small screens */
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .card-new-title {
+        font-size: 1.1rem;
+    }
+    .card-new-offer-price {
+        font-size: 1.15rem;
+    }
+     .category-packages-hero-title {
+       font-size: 1.8rem;
+     }
+     .category-packages-hero-subtitle {
+       font-size: 1rem;
+     }
+     .pack-card-new-highlights ul {
+        /* Single column highlights on small screens */
+    display: flex;
+    flex-direction: column;
+     }
+}
+

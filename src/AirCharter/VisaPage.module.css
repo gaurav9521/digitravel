@@ -1,0 +1,924 @@
+/* VisaPage.module.css */
+
+/* Base styles */
+:root {
+  --primary-color: #EF4444; /* Red-500 */
+  --primary-hover-color: #DC2626; /* Red-600 */
+  --secondary-color: #4338CA; /* Indigo-700 */
+  --secondary-hover-color: #3730A3; /* Indigo-800 */
+  --accent-color: #F87171; /* Red-400 */
+  --light-bg-color: #F9FAFB; /* Gray-50 */
+  --medium-bg-color: #F3F4F6; /* Gray-100 */
+  --dark-bg-color: #111827; /* Gray-900 */
+  --text-dark: #1F2937; /* Gray-800 */
+  --text-medium: #374151; /* Gray-700 */
+  --text-light: #6B7280; /* Gray-500 */
+  --text-white: #FFFFFF;
+  --border-color: #E5E7EB; /* Gray-200 */
+  --border-color-light: #F3F4F6; /* Lighter border */
+  --success-color: #10B981; /* Emerald-500 */
+  --teal-color: #14B8A6; /* Teal-500 */
+  --teal-bg-light: #F0FDFA; /* Teal-50 */
+  --red-bg-light: #FFF1F2; /* Red-50 */
+  --indigo-bg-light: #EEF2FF; /* Indigo-50 */
+}
+
+.visaPageContainer {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern font stack */
+  color: var(--text-medium);
+  background-color: var(--text-white);
+  line-height: 1.6;
+  overflow-x: hidden; /* Prevent horizontal scrollbar */
+  text-align: start;
+}
+
+/* =================================== */
+/* ========== MOBILE STYLES ========== */
+/* =================================== */
+
+/* Navigation */
+.nav {
+  background-color: var(--text-white);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  padding: 1rem; /* Slightly less padding */
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem 1rem; /* Smaller gap for mobile */
+  border-bottom: 1px solid var(--border-color);
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-light);
+  transition: color 0.2s ease-in-out;
+  text-align: center;
+  min-width: 75px; /* Adjust min-width */
+}
+
+.navItem:hover {
+  color: var(--accent-color);
+}
+
+.navIcon {
+  font-size: 1.2rem; /* Adjust size */
+  margin-bottom: 0.2rem;
+}
+
+.navText {
+  font-size: 0.75rem; /* Adjust size */
+  font-weight: 500;
+}
+
+/* Hero Section */
+.heroSection {
+  background: linear-gradient(135deg, #E0F2FE, #F3E8FF);
+  text-align: center;
+  padding: 4rem 1rem; /* Mobile padding */
+}
+
+.heroTitle {
+  font-size: 2.2rem; /* Mobile title size */
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
+
+.heroText {
+  max-width: 90%; /* Use percentage */
+  margin: 0 auto 0.75rem auto;
+  color: var(--text-medium);
+  font-size: 1rem; /* Mobile text size */
+}
+
+.heroSubText {
+  display: block;
+  max-width: 90%;
+  margin: 0 auto;
+  color: var(--text-dark);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Content/Form Section */
+.contentFormSection {
+  background-color: var(--accent-color);
+  display: flex;
+  flex-direction: column; /* Mobile default: column */
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem; /* Mobile padding */
+  gap: 2rem;
+}
+
+.contentText {
+  color: var(--text-white);
+  text-align: center;
+  flex: 1;
+}
+
+.contentTextP {
+  max-width: 100%;
+  margin: 0 auto;
+  color: var(--text-white);
+  font-size: 1rem; /* Mobile text size */
+  line-height: 1.7;
+  text-align: left;
+}
+
+.contentTextP br {
+  margin-bottom: 1rem;
+  display: block;
+  content: "";
+}
+
+.visaForm {
+  background-color: var(--text-white);
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  padding: 2rem; /* Mobile padding */
+  width: 100%;
+  max-width: 100%; /* Full width on mobile */
+  box-sizing: border-box;
+}
+
+.formTitle {
+  font-size: 1.3rem; /* Mobile title size */
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.formInput {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  padding: 0.8rem 1rem; /* Adjust padding */
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  box-sizing: border-box;
+  font-size: 0.9rem;
+}
+
+.formInput::placeholder {
+    color: var(--text-light);
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.3); /* Focus ring */
+}
+
+/* Ensure last input has correct margin */
+.visaForm input:last-of-type {
+    margin-bottom: 1.5rem;
+}
+
+.submitButton {
+  background-color: var(--primary-color);
+  color: var(--text-white);
+  width: 100%;
+  padding: 0.8rem 0;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease;
+}
+
+.submitButton:hover {
+  background-color: var(--primary-hover-color);
+  transform: translateY(-1px);
+}
+
+.submitButton:active {
+    transform: translateY(0);
+}
+
+
+/* Services Section */
+.servicesSection {
+  background-color: var(--light-bg-color);
+  padding: 4rem 1rem; /* Mobile padding */
+  text-align: center;
+}
+
+.sectionTitle {
+  font-size: 1.8rem; /* Mobile size */
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 1.25rem;
+}
+
+.sectionDescription {
+  max-width: 95%;
+  margin: 0 auto 2.5rem auto;
+  color: var(--text-medium);
+  font-size: 1rem; /* Mobile size */
+  line-height: 1.7;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobile default: 1 column */
+  gap: 1.5rem;
+}
+
+.serviceCard {
+  background-color: var(--text-white);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+  padding: 1.5rem; /* Mobile padding */
+  text-align: left;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.serviceCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.cardTitle {
+  font-size: 1.1rem; /* Mobile size */
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--secondary-color);
+}
+
+.cardList {
+  list-style-position: outside;
+  padding-left: 1.1rem;
+  font-size: 0.85rem; /* Mobile size */
+  color: var(--text-medium);
+  line-height: 1.7;
+}
+
+.cardList li {
+    margin-bottom: 0.4rem;
+}
+.cardList li:last-child {
+    margin-bottom: 0;
+}
+.cardList li::marker {
+    color: var(--accent-color);
+}
+
+/* Fleet Section */
+.fleetSection {
+  padding: 3.5rem 0; /* Mobile padding */
+  background-color: var(--accent-color);
+}
+
+/* Container for Fleet Grid */
+.container {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem; /* Base horizontal padding */
+  padding-right: 1rem;
+  width: 100%; /* Ensure container takes width */
+  box-sizing: border-box; /* Include padding in width */
+}
+
+
+.fleetTitle {
+  font-size: 1.8rem; /* Mobile size */
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-white);
+  margin-bottom: 2.5rem;
+}
+
+.fleetGrid {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobile default: 1 column */
+  gap: 1.5rem;
+}
+
+.fleetCard {
+  background-color: var(--text-white);
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem; /* Mobile padding */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+}
+
+.fleetCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.fleetCardTitle {
+  font-size: 1.15rem; /* Mobile size */
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.6rem;
+}
+
+.fleetCardDescription {
+  color: var(--text-medium);
+  font-size: 0.85rem; /* Mobile size */
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+/* --- Professional Itineraries Section --- */
+.itinerariesSection {
+  padding: 4rem 0 3rem 0; /* Mobile padding */
+  background-color: var(--light-bg-color);
+}
+
+/* Itineraries Header */
+.itinerariesHeader {
+    text-align: center;
+    margin-bottom: 2.5rem; /* Mobile margin */
+}
+
+.itinerariesHeaderIcon {
+    font-size: 2.2rem; /* Mobile size */
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+}
+
+.itinerariesMainTitle {
+  font-size: 1.9rem; /* Mobile size */
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.6rem;
+}
+
+.itinerariesSubtitle {
+    font-size: 1rem; /* Mobile size */
+    color: var(--text-medium);
+    max-width: 95%;
+    margin: 0 auto;
+}
+
+/* Itineraries Category Grid */
+.itinerariesCategoryGrid {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobile default: 1 column */
+  gap: 1.5rem; /* Mobile gap */
+  margin-bottom: 3rem;
+}
+
+/* Individual Category Card */
+.itineraryCategoryCard {
+  background-color: var(--text-white);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem; /* Mobile padding */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+.itineraryCategoryCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Category Icon Styling */
+.categoryIconWrapper {
+    background-color: var(--icon-bg-color, var(--medium-bg-color));
+    border-radius: 50%;
+    width: 50px; /* Mobile size */
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.categoryIcon {
+    font-size: 1.5rem; /* Mobile icon size */
+}
+
+/* Category Title */
+.categoryTitle {
+  font-size: 1.25rem; /* Mobile size */
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.4rem;
+}
+
+/* Category Description */
+.categoryDescription {
+    font-size: 0.9rem; /* Mobile size */
+    color: var(--text-light);
+    margin-bottom: 1.25rem; /* Mobile margin */
+}
+
+/* Category List */
+.categoryList {
+  list-style: none;
+  padding-left: 0;
+  font-size: 0.9rem; /* Mobile size */
+  color: var(--text-medium);
+  line-height: 1.7;
+}
+
+.categoryList li {
+    position: relative;
+    padding-left: 1.5rem; /* Space for icon */
+    margin-bottom: 0.6rem;
+}
+.categoryList li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px; /* Adjust */
+    width: 14px; /* Mobile size */
+    height: 14px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+     opacity: 0.8;
+}
+.categoryList li:last-child {
+    margin-bottom: 0;
+}
+
+/* Himalayan Card Specifics */
+.himalayanCategoryCard { }
+
+.himalayanSubGrid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile default: 1 column */
+    gap: 1rem; /* Mobile gap */
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color-light);
+}
+
+.himalayanSubSection { }
+
+.subCategoryTitle {
+  font-size: 1rem; /* Mobile size */
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+.subCategoryList {
+  list-style: none;
+  padding-left: 0;
+  font-size: 0.85rem; /* Mobile size */
+  color: var(--text-medium);
+  line-height: 1.6;
+}
+
+.subCategoryList li {
+    position: relative;
+    padding-left: 1rem; /* Mobile padding */
+    margin-bottom: 0.4rem;
+}
+.subCategoryList li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    top: 0px;
+    color: var(--teal-color);
+    font-weight: bold;
+    font-size: 1.1em; /* Mobile size */
+}
+.subCategoryList li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Booking Process Section */
+.bookingSection {
+  background: linear-gradient(135deg, var(--secondary-color), var(--secondary-hover-color));
+  border-radius: 12px;
+  padding: 2.5rem 1.5rem; /* Mobile padding */
+  color: var(--text-white);
+  margin-bottom: 3rem; /* Mobile margin */
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(67, 56, 202, 0.3);
+}
+.bookingSection::before {
+    content: '';
+    position: absolute;
+    top: -40px; /* Adjust position/size */
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.bookingIconWrapper {
+    background-color: rgba(255, 255, 255, 0.1);
+    width: 60px; /* Mobile size */
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem auto;
+}
+
+.bookingMainIcon {
+    font-size: 2rem; /* Mobile size */
+    color: var(--text-white);
+}
+
+.bookingTitle {
+  font-size: 1.5rem; /* Mobile size */
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  text-align: center;
+  color: var(--text-white);
+}
+
+.bookingDescription {
+    font-size: 0.95rem; /* Mobile size */
+    color: #E0E7FF;
+    text-align: center;
+    margin-bottom: 2rem;
+    max-width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bookingList {
+  list-style: none;
+  padding-left: 0;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.bookingList li {
+  font-size: 0.9rem; /* Mobile size */
+  margin-bottom: 0.8rem; /* Mobile margin */
+  display: flex;
+  align-items: flex-start;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.bookingList li:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.bookingStepIcon {
+  margin-right: 0.8rem; /* Mobile margin */
+  color: var(--accent-color);
+  font-size: 1.1rem; /* Mobile size */
+  flex-shrink: 0;
+  margin-top: 3px; /* Align icon */
+}
+
+.bookingList li span {
+    font-weight: 500;
+    margin-right: 0.4rem;
+    color: #E0E7FF;
+}
+
+.bookingList .link {
+  color: var(--text-white);
+  text-decoration: underline;
+  font-weight: 500;
+  word-break: break-word;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s ease;
+}
+.bookingList .link:hover {
+  color: #FED7D7;
+  text-decoration-color: #FED7D7;
+}
+
+/* Testimonials Section */
+.testimonialsSection {
+    margin-bottom: 3rem; /* Mobile margin */
+    padding: 0; /* Container handles padding */
+}
+
+.testimonialsTitle {
+  font-size: 1.8rem; /* Mobile size */
+  font-weight: 700;
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 2rem; /* Mobile margin */
+}
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobile default: 1 column */
+  gap: 1.5rem; /* Mobile gap */
+}
+
+.testimonialCard {
+  background-color: var(--text-white);
+  padding: 1.5rem 1.75rem; /* Mobile padding */
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  position: relative;
+}
+.testimonialCard::before {
+    content: '“';
+    position: absolute;
+    top: 0.8rem; /* Adjust */
+    left: 1rem; /* Adjust */
+    font-size: 3rem; /* Mobile size */
+    color: var(--primary-color);
+    opacity: 0.1;
+    line-height: 1;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.testimonialText {
+  font-style: normal;
+  color: var(--text-medium);
+  margin-bottom: 0.8rem;
+  line-height: 1.7;
+  font-size: 0.9rem; /* Mobile size */
+  position: relative;
+  padding-left: 0.5rem; /* Mobile indent */
+  z-index: 1;
+}
+
+.testimonialAuthor {
+  text-align: right;
+  font-size: 0.85rem; /* Mobile size */
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-top: 1rem;
+}
+.testimonialAuthor::before {
+    content: '— ';
+}
+
+/* Signature Line */
+.signatureSection {
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: 2.5rem; /* Mobile padding */
+  margin-top: 1rem;
+}
+
+.signatureText {
+  font-size: 1.15rem; /* Mobile size */
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+.signatureHighlight {
+  color: var(--secondary-color);
+  font-style: italic;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--dark-bg-color);
+  color: var(--text-white);
+  padding: 3rem 0 2rem 0; /* Mobile padding */
+}
+
+.footerContent {
+  /* Inherits container padding */
+  display: flex;
+  flex-direction: column; /* Mobile default: column */
+  justify-content: space-between;
+}
+
+.footerColumn {
+  margin-bottom: 2rem; /* Mobile margin */
+}
+.footerColumn:last-child {
+    margin-bottom: 0;
+}
+
+.footerTitle {
+  font-size: 1.05rem; /* Mobile size */
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #E5E7EB;
+}
+
+.footerList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footerLink {
+  margin-bottom: 0.5rem; /* Mobile margin */
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+  font-size: 0.85rem; /* Mobile size */
+  color: #D1D5DB;
+}
+.footerLink:last-child {
+  margin-bottom: 0;
+}
+.footerLink:hover {
+  color: var(--accent-color);
+}
+
+.footerContactInfo {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem; /* Mobile size */
+  line-height: 1.6;
+  color: #D1D5DB;
+  word-break: break-word;
+}
+.footerContactInfo:last-child {
+  margin-bottom: 0;
+}
+
+.socialIconsContainer {
+  display: flex;
+  gap: 1rem; /* Mobile gap */
+}
+
+.socialIcon {
+  color: #D1D5DB;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, transform 0.2s ease;
+  font-size: 1.3rem; /* Mobile size */
+  display: block;
+}
+
+.socialIcon:hover {
+  color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+.footerCopyright {
+  /* Inherits container padding */
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.8rem; /* Mobile size */
+  margin-top: 3rem; /* Mobile margin */
+  border-top: 1px solid #374151;
+  padding-top: 1.5rem; /* Mobile padding */
+}
+
+/* =================================== */
+/* ====== TABLET & UP STYLES ========= */
+/* =================================== */
+@media (min-width: 768px) {
+
+  /* --- General Adjustments --- */
+  .container {
+      padding-left: 1.5rem; /* Increase padding */
+      padding-right: 1.5rem;
+  }
+  .nav { padding: 1rem 1.5rem; gap: 1rem 1.5rem;}
+  .navItem { min-width: 85px; } /* Adjust as needed */
+  .navIcon { font-size: 1.3rem; }
+  .navText { font-size: 0.8rem; }
+
+  /* --- Section Specific Adjustments --- */
+  .heroSection { padding: 5rem 1.5rem; }
+  .heroTitle { font-size: 3.2rem; }
+  .heroText, .heroSubText { font-size: 1.15rem; max-width: 40rem; }
+
+  .contentFormSection { flex-direction: row; gap: 4rem; align-items: flex-start; padding: 4rem 1.5rem; }
+  .visaForm { max-width: 26rem; padding: 2.5rem;} /* Restore max-width */
+  .contentTextP { font-size: 1.1rem; }
+
+  .servicesSection { padding: 5rem 1.5rem; }
+  .sectionTitle { font-size: 2.2rem; }
+  .sectionDescription { font-size: 1.1rem; max-width: 50rem; margin-bottom: 3.5rem;}
+  .servicesGrid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .serviceCard { padding: 2rem; }
+  .cardTitle { font-size: 1.2rem; }
+  .cardList { font-size: 0.9rem; }
+
+  .fleetSection { padding: 4rem 0; }
+  .fleetTitle { font-size: 2rem; margin-bottom: 3rem; }
+  .fleetGrid { grid-template-columns: repeat(2, 1fr); gap: 2rem; } /* 2 columns for fleet */
+  .fleetCard { padding: 1.75rem; }
+  .fleetCardTitle { font-size: 1.25rem; }
+  .fleetCardDescription { font-size: 0.9rem; }
+
+  .itinerariesSection { padding: 5rem 0 4rem 0; }
+  .itinerariesHeader { margin-bottom: 3.5rem; }
+  .itinerariesMainTitle { font-size: 2.5rem; }
+  .itinerariesSubtitle { font-size: 1.1rem; max-width: 45rem; }
+  .itinerariesCategoryGrid {
+      grid-template-columns: repeat(2, 1fr); /* 2 columns for categories */
+      gap: 2.5rem;
+  }
+  /* Make Himalayan span both columns on medium screens */
+  .himalayanCategoryCard {
+      grid-column: span 2;
+  }
+  .itineraryCategoryCard { padding: 2rem 2.5rem 2.5rem 2.5rem; }
+  .categoryIconWrapper { width: 60px; height: 60px;}
+  .categoryIcon { font-size: 1.8rem; }
+  .categoryTitle { font-size: 1.4rem; }
+  .categoryDescription { font-size: 0.95rem; margin-bottom: 1.75rem;}
+  .categoryList { font-size: 0.95rem; }
+  .categoryList li { padding-left: 1.75rem; margin-bottom: 0.75rem; }
+  .categoryList li::before { width: 16px; height: 16px; top: 5px;}
+
+  .himalayanSubGrid {
+      grid-template-columns: repeat(2, 1fr); /* 2 columns for sub-sections */
+      gap: 1.5rem; margin-top: 1.5rem; padding-top: 1.5rem;
+  }
+  .subCategoryTitle { font-size: 1.05rem; margin-bottom: 0.75rem;}
+  .subCategoryList { font-size: 0.9rem; }
+  .subCategoryList li { padding-left: 1.2rem; margin-bottom: 0.5rem;}
+  .subCategoryList li::before { font-size: 1.2em; }
+
+  .bookingSection { padding: 4rem 3rem; margin-bottom: 4rem; }
+  .bookingIconWrapper { width: 70px; height: 70px; margin-bottom: 1.5rem;}
+  .bookingMainIcon { font-size: 2.2rem; }
+  .bookingTitle { font-size: 1.8rem; margin-bottom: 0.75rem;}
+  .bookingDescription { font-size: 1.1rem; margin-bottom: 2.5rem;}
+  .bookingList li { font-size: 1rem; margin-bottom: 1rem; }
+  .bookingStepIcon { font-size: 1.3rem; margin-right: 1rem;}
+
+  .testimonialsSection { margin-bottom: 4rem; padding: 0; } /* Remove padding */
+  .testimonialsTitle { font-size: 2.2rem; margin-bottom: 3rem; }
+  .testimonialsGrid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; } /* 2 columns */
+  .testimonialCard { padding: 2rem 2.5rem; }
+  .testimonialCard::before { font-size: 4rem; top: 1rem; left: 1.5rem;}
+  .testimonialText { font-size: 1rem; padding-left: 1rem; }
+  .testimonialAuthor { font-size: 0.9rem; margin-top: 1.5rem; }
+
+  .signatureSection { padding-top: 3rem; margin-top: 1rem;}
+  .signatureText { font-size: 1.3rem; }
+
+  .footer { padding: 4rem 0 2.5rem 0; }
+  .footerContent { flex-direction: row; gap: 2rem; } /* Row layout for footer */
+  .footerColumn { margin-bottom: 0; flex: 1; } /* Distribute space */
+  .footerTitle { font-size: 1.1rem; margin-bottom: 1.25rem;}
+  .footerLink { font-size: 0.9rem; margin-bottom: 0.6rem;}
+  .footerContactInfo { font-size: 0.9rem; margin-bottom: 0.6rem;}
+  .socialIconsContainer { gap: 1.25rem; }
+  .socialIcon { font-size: 1.5rem; }
+  .footerCopyright { font-size: 0.85rem; margin-top: 4rem; padding-top: 2rem; }
+}
+
+/* =================================== */
+/* ===== DESKTOP & UP STYLES ========= */
+/* =================================== */
+@media (min-width: 1024px) {
+
+  /* --- General Adjustments --- */
+  .container {
+      padding-left: 2rem; /* Increase padding */
+      padding-right: 2rem;
+  }
+  .nav { gap: 1.5rem 2rem; } /* Increase gap */
+
+  /* --- Section Specific Adjustments --- */
+  .heroTitle { font-size: 3.5rem; } /* Larger title */
+
+  .fleetGrid { grid-template-columns: repeat(3, 1fr); } /* 3 columns for fleet */
+
+  /* Attempt 3 columns for itineraries on large screens */
+  .itinerariesCategoryGrid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; /* Adjust gap if needed */
+  }
+   /* Reset Himalayan span to fit in 3-column layout */
+  .himalayanCategoryCard {
+      grid-column: span 1;
+  }
+  /* Keep subgrid at 2 columns or adjust if needed */
+   .himalayanSubGrid {
+       grid-template-columns: repeat(2, 1fr);
+   }
+
+   /* Optional: Increase card padding slightly */
+   .itineraryCategoryCard { padding: 2.5rem; }
+   .bookingSection { padding: 4rem 5rem; } /* More horizontal padding */
+}
+
+/* =================================== */
+/* === EXTRA LARGE DESKTOP STYLES ==== */
+/* =================================== */
+@media (min-width: 1280px) {
+    .container { max-width: 85rem; } /* Wider container */
+
+    /* Ensure 3 columns for itineraries look good */
+    .itinerariesCategoryGrid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem;}
+    .himalayanCategoryCard { grid-column: span 1; }
+
+     /* Optional: Further increase font sizes or spacing */
+     .heroTitle { font-size: 3.8rem; }
+
+}

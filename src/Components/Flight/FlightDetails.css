@@ -1,0 +1,312 @@
+/* Container for the entire flight details page */
+.fltDetail-container {
+  margin-bottom: 100px;
+  font-family: 'Arial', sans-serif;
+  text-align: left;
+}
+
+/* Hero Section */
+.fltDetail-hero {
+  background-color: #e7e3e6;
+  padding: 20px;
+}
+
+/* Breadcrumb Styles */
+.fltDetail-breadcrumb {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #808080;
+  margin-bottom: 10px;
+}
+.fltDetail-breadcrumb-link {
+  text-decoration: none;
+  color: inherit;
+  list-style: none;
+}
+.fltDetail-breadcrumb-item {
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.fltDetail-breadcrumb-item:hover {
+  color: #ff5757;
+}
+.fltDetail-breadcrumb-separator {
+  margin: 0 5px;
+  color: #808080;
+}
+.fltDetail-breadcrumb-active {
+  font-weight: bold;
+  color: #1d1c1c;
+  list-style: none;
+
+}
+
+/* Title Section */
+.fltDetail-title-hero {
+  margin: 10px 15px;
+}
+.fltDetail-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ff5757;
+  text-transform: capitalize;
+}
+
+/* Content Section */
+.fltDetail-content {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+.fltDetail-main {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+}
+.fltDetail-icon-container {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+}
+.fltDetail-icon {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
+.fltDetail-description {
+  margin: 20px 0;
+}
+.fltDetail-subtitle {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #1d1c1c;
+}
+.fltDetail-text {
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 20px;
+}
+.fltDetail-gallery {
+  margin-bottom: 20px;
+}
+.fltDetail-image {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+.fltDetail-content-html {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.6;
+}
+.fltDetail-content-html p {
+  margin: 0 0 1em;
+}
+.fltDetail-content-html ul,
+.fltDetail-content-html ol {
+  padding-left: 2em;
+  margin-bottom: 1em;
+}
+.fltDetail-content-html li {
+  margin-bottom: 0.5em;
+}
+
+/* Quote Button */
+.fltDetail-quote-button {
+  background-color: #ff5757;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  font-size: 22px;
+  text-transform: uppercase;
+  border-radius: 50px;
+  width: 170px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  margin-top: 20px;
+}
+.fltDetail-quote-button:hover,
+.fltDetail-quote-button:focus {
+  background-color: #e64b4b;
+  transform: translateY(-2px);
+}
+.fltDetail-quote-button:active {
+  transform: translateY(0);
+}
+
+/* Sidebar Styles */
+.fltDetail-sidebar {
+  width: 27%;
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.fltDetail-sidebar-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #1d1c1c;
+}
+.fltDetail-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.fltDetail-sidebar-link {
+  text-decoration: none;
+}
+
+/* Card Styles for Sidebar */
+.fltDetail-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+}
+.fltDetail-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.fltDetail-card-image {
+  width: 120px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.fltDetail-card-data {
+  margin-left: 10px;
+  flex: 1;
+}
+.fltDetail-card-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0 0 5px;
+  color: #1d1c1c;
+}
+.fltDetail-card-time {
+  font-size: 14px;
+  color: #808080;
+  display: flex;
+  align-items: center;
+}
+.fltDetail-card-icon {
+  margin-right: 5px;
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 750px) {
+  .fltDetail-content {
+    flex-direction: column;
+  }
+  .fltDetail-main,
+  .fltDetail-sidebar {
+    width: 100%;
+  }
+  .fltDetail-title {
+    font-size: 22px;
+  }
+}
+
+/* Modal Overlay */
+.fltPopup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal Container */
+.fltPopup-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 30px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+/* Modal Close Button */
+.fltPopup__close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Modal Form Styling */
+.fltPopup__form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+.fltPopup__form label {
+  font-size: 14px;
+  color: #555;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Modal Input Fields */
+.fltPopup__input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+.fltPopup__input:focus {
+  outline: none;
+  border-color: #007BFF;
+}
+
+/* Modal Buttons */
+.fltPopup__buttons {
+  display: flex;
+  gap: 10px;
+
+}
+.fltPopup__btn {
+ 
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  background-color: #ff5757;
+  width: 160px;
+}
+.fltPopup__btn:hover {
+  background-color: #eb3a3a;
+}
+.fltPopup__btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Modal Message (if needed) */
+.fltPopup__message {
+  font-size: 14px;
+  color: #28a745;
+  margin-top: 10px;
+}

@@ -1,0 +1,132 @@
+/* Container Styling */
+.ti-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+    text-align: start;
+  }
+  
+  /* Section Titles */
+  .ti-section-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ff5757;
+    text-align: start;
+    
+  }
+  
+  /* Subtitle Styling */
+  .ti-subtitle {
+    font-size: 1.75rem;
+    margin-bottom: 15px;
+    color: #333;
+  }
+  
+  /* Paragraph Styling */
+  .ti-content p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: #555;
+  }
+  
+  /* List Styling Using Icons */
+  .ti-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+  }
+  
+  .ti-list li {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    padding-left: 35px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .ti-list-icon {
+    position: absolute;
+    left: 0;
+    color: #e74c3c;
+    font-size: 1.2rem;
+    margin-right: 10px;
+  }
+  
+  /* Info Sections Grid */
+  .ti-info-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+  
+  /* Info Box Styling */
+  .ti-info-box {
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .ti-info-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Different Background Colors for Each Info Box */
+  .ti-info-box:nth-child(1) {
+    background-color: #f9f9f9;
+  }
+  
+  .ti-info-box:nth-child(2) {
+    background-color: #e8f5e9;
+  }
+  
+  .ti-info-box:nth-child(3) {
+    background-color: #e3f2fd;
+  }
+  
+  .ti-info-box:nth-child(4) {
+    background-color: #fff3e0;
+  }
+  
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .ti-section-title {
+      font-size: 2rem;
+    }
+    
+    .ti-subtitle {
+      font-size: 1.5rem;
+    }
+    
+    .ti-content p,
+    .ti-list li {
+      font-size: 0.95rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .ti-content {
+      padding: 20px 10px;
+    }
+    
+    .ti-section-title {
+      font-size: 1.75rem;
+    }
+    
+    .ti-subtitle {
+      font-size: 1.3rem;
+    }
+    
+    .ti-content p,
+    .ti-list li {
+      font-size: 0.9rem;
+    }
+  }
+  

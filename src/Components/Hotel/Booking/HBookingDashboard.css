@@ -1,0 +1,45 @@
+.bookingDashboard {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+  }
+  
+  .dashboardTitle {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  
+  .downloadBtn {
+    padding: 10px 20px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+  
+  .downloadBtn:hover {
+    background-color: #45a049;
+  }
+  
+  .bookingTable {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .bookingTable th, .bookingTable td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  
+  .bookingTable th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+  }
+  
+  .bookingTable tr:hover {
+    background-color: #f1f1f1;
+  }
+  

@@ -1,0 +1,127 @@
+.hotel-rooms {
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .hotel-rooms-heading {
+    margin-bottom: 20px;
+  }
+  
+  .hotel-rooms-subheading {
+    margin-bottom: 40px;
+  }
+  
+  .hotel-rooms-title {
+    color: #FF4C60;
+    font-size: 24px;
+    margin: 0;
+    text-transform: uppercase;
+  }
+  
+  .hotel-rooms-title1 {
+    font-size: 28px;
+    font-weight: 300;
+    margin: 0;
+  }
+  
+  .hotel-rooms-title1-color {
+    font-weight: 700;
+  }
+  
+  .hotel-rooms-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
+    background-size: 100% 100%;
+    background-position: 0px 0px;
+    background-image: radial-gradient(50% 75% at 66% 41%, #CFFAD2FF 0%, #FFFFFFFF 100%);
+  }
+  
+  .hotel-room-link {
+    text-decoration: none;
+    flex: 1 1 300px;
+    max-width: 400px;
+  }
+  
+  .hotel-room-card {
+    min-width: 240px;
+    max-width: 450px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  
+  .hotel-room-card:hover {
+    transform: translateY(-10px);
+    background-position: 0px 0px;
+    background-image: radial-gradient(75% 75% at 27% 31%, #FEE9E9FF 33%, #FFFFFFFF 77%);
+  }
+  
+  .hotel-room-image {
+    width: 60px; /* Adjust the size as needed */
+    height: auto;
+    margin-bottom: 10px;
+    border-radius: 5%;
+  }
+  
+  .hotel-room-content {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  
+  .hotel-room-title {
+    margin: 5px 0;
+    font-size: 18px;
+    color: #333;
+  }
+  
+  .hotel-room-description {
+    font-size: 13px;
+    margin: 0;
+    color: #666;
+  }
+  
+  .hotel-book-now-btn {
+    text-decoration: none;
+    background-color: #FF4C60;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-top: 10px;
+    text-align: center;
+    display: inline-block;
+  }
+  
+  .hotel-book-now-btn:hover {
+    background-color: #FF1D3D;
+  }
+  
+  @media (max-width: 768px) {
+    .hotel-rooms-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      background-size: 100% 100%;
+      background-position: 0px 0px;
+      background-image: radial-gradient(50% 75% at 66% 41%, #CFFAD2FF 0%, #FFFFFFFF 100%);
+    }
+    
+    .hotel-room-link {
+      text-decoration: none;
+      flex: 1 1 166px;
+      max-width: 400px;
+    }
+  }
+  

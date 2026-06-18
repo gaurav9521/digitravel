@@ -1,0 +1,226 @@
+.indiaTourList__container {
+  position: relative;
+  margin: 30px auto;
+  padding: 20px;
+  max-width: 1400px;
+  width: 90%;
+  box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+    rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+  border-radius: 20px;
+  text-align: start;
+  background-color: white;
+  margin-top: 160px;
+}
+
+.indiaTourList__heading {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #ff5757;
+}
+
+.indiaTourList__subheading {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: -5px;
+  margin-bottom: 20px;
+}
+
+/* Wrapper to position carousel controls */
+.indiaTourList__carouselWrapper {
+  position: relative;
+}
+
+/* Carousel controls container */
+.indiaTourList__controls {
+  position: absolute;
+  top: -20px;
+  right: 10px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+/* Unique carousel button classes for IndiaTourList */
+.indiaTourList__button {
+  background: #ff5757;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.indiaTourList__button--left {
+  /* Additional left-specific styling can go here if needed */
+}
+
+.indiaTourList__button--right {
+  /* Additional right-specific styling can go here if needed */
+}
+
+/* Horizontal list container (carousel) */
+.indiaTourList__list {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none; /* Firefox */
+}
+.indiaTourList__list::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Each card */
+.indiaTourList__card {
+  flex-shrink: 0;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+
+.indiaTourList__image {
+  width: 130px;
+  height: 210px;
+  object-fit: cover;
+}
+
+.indiaTourList__name {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 8px;
+  margin-top: -46px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.003) 0%, rgba(0, 0, 0, 1) 100%);
+  position: relative;
+  width: 130px;
+  color: white;
+  text-align: start;
+}
+
+/* Skeleton Loading Styles */
+.skeleton-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.skeleton-card {
+  flex-shrink: 0;
+  width: 130px;
+  height: 210px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-image {
+  width: 100%;
+  height: 100%;
+  background: #e0e0e0;
+}
+
+.skeleton-name {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.003) 0%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+.skeleton-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 150%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 0.8s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+
+
+.indiaTourList__card {
+  width: 130px;
+  height: 210px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.image-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.skeleton-image {
+  width: 100%;
+  height: 100%;
+  background: #e0e0e0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.indiaTourList__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.indiaTourList__name {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 8px;
+  margin-top: -35px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.003) 0%, rgba(0, 0, 0, 1) 100%);
+  position: relative;
+  width: 100%;
+  color: white;
+  text-align: start;
+}
+
+/* Skeleton Loader Styles */
+.skeleton-card {
+  width: 130px;
+  height: 210px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  position: relative;
+}
+
+.skeleton-name {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.003) 0%, rgba(0, 0, 0, 0.7) 100%);
+}

@@ -1,0 +1,57 @@
+/* Full viewport height with centered content */
+.unauthorized-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    padding: 20px;
+  }
+  
+  /* Card style for the content */
+  .unauthorized-content {
+    text-align: center;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+  }
+  
+  /* Styling for the graphic image */
+  .unauthorized-image {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+  }
+  
+  /* Heading styling */
+  .unauthorized-heading {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  
+  /* Text styling */
+  .unauthorized-text {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 20px;
+  }
+  
+  /* Button styling with specified color */
+  .unauthorized-button {
+    display: inline-block;
+    background-color: #ff5757;
+    color: #fff;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .unauthorized-button:hover {
+    background-color: #e64d4d;
+  }
+  

@@ -1,0 +1,137 @@
+/* TravelInsuranceBenefits.css */
+
+.travel-insurance-benefits {
+  background-color: #fff;
+  padding: 60px 20px; /* Add some horizontal padding */
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #333;
+  border-radius: 20px; /* Optional: Keep if you like rounded corners for the section */
+  max-width: 1200px; /* Optional: Constrain max width on large screens */
+  margin: 0 auto; /* Center the section */
+}
+
+.benefits-title {
+  font-size: 2.5rem;
+  text-align: start; /* Keep left alignment on desktop */
+  margin-bottom: 40px;
+  color: #ff5757;
+  padding-left: 10px; /* Adjust padding if needed */
+}
+
+.benefits-grid {
+  display: grid;
+  /* --- Desktop: 3 columns --- */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px; /* Spacing between cards */
+}
+
+.benefit-card {
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  padding: 25px 20px; /* Slightly adjusted padding */
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex; /* Use flexbox for vertical alignment inside card */
+  flex-direction: column; /* Stack elements vertically */
+  justify-content: flex-start; /* Align content to the top */
+  align-items: center; /* Center content horizontally */
+  min-height: 220px; /* Optional: Give cards a minimum height */
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.benefit-icon {
+  margin-bottom: 20px;
+  font-size: 48px; /* Or 3rem */
+  line-height: 1; /* Ensure icon doesn't add extra space */
+}
+
+.benefit-title {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #333;
+  font-weight: 600; /* Make title slightly bolder */
+}
+
+.benefit-text {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.4; /* Improve readability */
+  flex-grow: 1; /* Allow text to take up remaining space if needed */
+}
+
+/* --- Responsive adjustments --- */
+
+/* Optional: Tablet Breakpoint (e.g., 2 columns) */
+@media (max-width: 992px) {
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+    gap: 25px;
+  }
+  .benefits-title {
+    font-size: 2.2rem;
+  }
+   .benefit-card {
+    min-height: 200px;
+  }
+}
+
+
+/* --- Mobile Breakpoint --- */
+@media (max-width: 767px) { /* Changed from 768px to avoid overlap if 992px used */
+  .travel-insurance-benefits {
+      padding: 40px 15px; /* Adjust padding */
+  }
+  .benefits-title {
+    font-size: 2rem;
+    text-align: center; /* Center title on mobile */
+    padding-left: 0;
+  }
+
+  /* --- Mobile: 1 column --- */
+  .benefits-grid {
+    grid-template-columns: 1fr; /* Force single column */
+    gap: 20px; /* Adjust gap for vertical stacking */
+  }
+
+  .benefit-card {
+    padding: 20px;
+    min-height: auto; /* Reset min-height for mobile */
+    /* Remove the fixed margin if using gap */
+    /* margin: 10px; */
+  }
+
+  .benefit-title {
+    font-size: 1.3rem;
+  }
+
+  .benefit-text {
+    font-size: 0.9rem;
+  }
+}
+
+/* Smaller Mobile Breakpoint */
+@media (max-width: 480px) {
+  .travel-insurance-benefits {
+    padding: 30px 10px; /* Further adjust padding */
+  }
+  .benefits-title {
+    font-size: 1.75rem;
+  }
+  .benefit-icon {
+      font-size: 40px; /* Slightly smaller icon */
+  }
+  .benefit-title {
+    font-size: 1.2rem;
+  }
+  .benefit-text {
+    font-size: 0.85rem; /* Slightly larger than original for readability */
+  }
+  .benefits-grid {
+      gap: 15px;
+  }
+}

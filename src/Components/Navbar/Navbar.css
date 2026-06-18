@@ -1,0 +1,102 @@
+/* Navbar Base Styles */
+.navbar {
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+  transform: translateY(-100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.navbar.visible {
+  transform: translateY(0);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+/* Logo Styling */
+.navbar-logo img {
+  height: 50px;
+}
+
+/* Hamburger Toggle */
+.navbar-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.navbar-toggle.active {
+  transform: rotate(90deg);
+}
+
+/* Desktop Menu */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-item {
+  margin-left: 20px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s ease;
+}
+
+.navbar-item span {
+  margin-left: 5px;
+}
+
+.navbar-item:hover {
+  color: #ff5757;
+}
+
+.navbar-item.active {
+  color: #ff5757;
+  border-bottom: 2px solid #ff5757;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .navbar-toggle {
+    display: block;
+  }
+  
+  .navbar-menu {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: #fff;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    transition: left 0.3s ease-in-out;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+    z-index: 101;
+  }
+  
+  .navbar-menu.active {
+    left: 0;
+  }
+  
+  .navbar-item {
+    margin: 10px 0;
+    width: 100%;
+  }
+}
